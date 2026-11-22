@@ -170,7 +170,7 @@ module.exports = {
 					`━━━━━━━━━━━━━━━━━━\n` +
 					`📖 𝐓𝐈𝐭𝐋𝐄: ${title}\n` +
 					`⏱ 𝐃𝐔𝐑𝐀𝐓𝐈𝐎𝐍: ${duration}\n` +
-					`🖌️ 𝐁𝐘: 𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍\n` +
+					`🖌️ 𝐁𝐘: 𝐈𝐏 𝐀𝐑𝐈𝐘𝐀𝐍\n` +
 					`━━━━━━━━━━━━━━━━━━`,
 				attachment: fs.createReadStream(file)
 			});
