@@ -17,7 +17,7 @@ module.exports = {
 
 	onStart: async function ({ message }) {
 		return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ℹ️ 𝐓𝐡𝐢𝐬 𝐢𝐬 𝐚𝐧 𝐚𝐮𝐭𝐨𝐦𝐚𝐭𝐢𝐜 
 » 🎁 𝐞𝐯𝐞𝐧𝐭 𝐜𝐨𝐦𝐦𝐚𝐧𝐝
@@ -56,7 +56,7 @@ module.exports = {
 
 				if (authorID === targetID) {
 					return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🔔 𝐍𝐈𝐂𝐊𝐍𝐀𝐌𝐄 𝐂𝐇𝐀𝐍𝐆𝐄 
 ───────────────
@@ -68,7 +68,7 @@ module.exports = {
 					);
 				} else {
 					return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐁 👑
 ───────────────
 » 🔔 𝐍𝐈𝐂𝐊𝐍𝐀𝐌𝐄 𝐂𝐇𝐀𝐍𝐆𝐄 
 ───────────────
