@@ -254,7 +254,7 @@ module.exports.onStart = async function ({ api, event }) {
   ${currentVideo.text}
 ───────────────⭓
 👑  𝗢𝗪𝗡𝗘𝗥 ➜
-    𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑  
+    𝆠𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑  
 ╰───────────────⭓
 
 `;
