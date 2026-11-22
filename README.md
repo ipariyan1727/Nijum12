@@ -123,7 +123,7 @@
 
 🟢 𝐖𝐇𝐀𝐓𝐒𝐀𝐏𝐏
 
-<a href="https://wa.me/8801789138157" target="_blank">  
+<a href="https://wa.me/" target="_blank">  
 <img src="https://img.shields.io/badge/WhatsApp-00ff00?style=for-the-badge&logo=whatsapp&logoColor=black">  
 </a>  
 
@@ -132,7 +132,7 @@
 💬 𝐎𝐖𝐍𝐄𝐑 & 𝐒𝐔𝐏𝐏𝐎𝗥𝐓 𝐂𝐎𝐍𝐓𝐀𝐂𝐓
 
 <p align="center">
-  <a href="https://t.me/ri_siyam" target="_blank">  
+  <a href="http://t.me/Tayrert12" target="_blank">  
     <img src="https://img.shields.io/badge/Owner_Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white">  
   </a>
   <a href="https://www.facebook.com/profile.php?id=61592582982862" target="_blank">  
@@ -148,7 +148,7 @@
   <a href="https://chat.whatsapp.com/IbxqvkgbySJ10XsL7geN8B?s=cl&p=a&iam=2" target="_blank">  
     <img src="https://img.shields.io/badge/Support_WhatsApp_Group-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white">  
   </a>
-  <a href="https://t.me/siyam_esb" target="_blank">  
+  <a href="http://t.me/Tayrert12_esb" target="_blank">  
     <img src="https://img.shields.io/badge/Support_Telegram_Group-0088cc?style=for-the-badge&logo=telegram&logoColor=white">  
   </a>
   <a href="https://t.me/siyambothub" target="_blank">  
