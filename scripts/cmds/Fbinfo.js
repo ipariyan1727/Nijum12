@@ -49,7 +49,7 @@ module.exports = {
       const isBirthdayToday = userInfo.isBirthday ? "আজকে জন্মদিন 🎉" : "জন্মদিন নয়";
 
       return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 👤 𝐔𝐒𝐄𝐑 𝐏𝐑𝐎𝐅𝐈𝐋𝐄 𝐈𝐍𝐅𝐎
 
@@ -65,7 +65,7 @@ module.exports = {
       );
     } catch (err) {
       return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ 𝐒𝐘𝐒𝐓𝐄𝐌 𝐄𝐑𝐑𝐎𝐑!
 » ⚠️ ফেসবুক থেকে ইউজার 
