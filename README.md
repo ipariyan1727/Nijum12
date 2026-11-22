@@ -64,7 +64,7 @@
 📊 𝐆𝐈𝐓𝐇𝐔𝐁 𝐒𝐓𝐀𝐓𝐒
 
 <p align="center">  
-  <img src="https://github-readme-stats.vercel.app/api?username=siyam-sys&show_icons=true&theme=tokyonight&bg_color=000000&title_color=00ffff&icon_color=ff00ff&text_color=ffffff">  
+  <img src="https://github-readme-stats.vercel.app/api?username=ip-Ariyan-sys&show_icons=true&theme=tokyonight&bg_color=000000&title_color=00ffff&icon_color=ff00ff&text_color=ffffff">  
 </p>  
 
 ---
@@ -80,7 +80,7 @@
 🔥 𝐒𝐓𝐑𝐄𝐀𝐊 𝐒𝐓𝐀𝐓𝐒
 
 <p align="center">  
-  <img src="https://streak-stats.demolab.com?user=siyam-sys&theme=dark&background=000000&ring=ff0000&fire=ff9900&currStreakLabel=00ff00&sideLabels=ffffff&dates=ffffff">  
+  <img src="https://streak-stats.demolab.com?user=Ip-Ariyan-sys&theme=dark&background=000000&ring=ff0000&fire=ff9900&currStreakLabel=00ff00&sideLabels=ffffff&dates=ffffff">  
 </p>  
 
 ---
@@ -88,7 +88,7 @@
 📈 𝐀𝐂𝐓𝐈𝐕𝐈𝐓𝐘 𝐆𝐑𝐀𝐏𝐇
 
 <p align="center">  
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=siyam-sys&bg_color=000000&color=00ff00&line=00ffff&point=ff0000&area=true&hide_border=true">  
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Ip-Ariyan-sys&bg_color=000000&color=00ff00&line=00ffff&point=ff0000&area=true&hide_border=true">  
 </p>  
 
 ---
