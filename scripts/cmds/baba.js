@@ -130,9 +130,9 @@ async function runBabaPrediction(api, event, senderID, targetID) {
 
   try {
     const loadingText = 
-`🔮 » 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`🔮 » 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ━━━━━━━━━━━━━━━━━━
-বাবা সিয়াম তোমার ভবিষ্যৎবাণী করছে প্লিজ ওয়েট করুন...⏳
+বাবা সিয়াম তোমার ভবিষ্যৎবাণী করছে প্লিজ ওয়েট করুন...⏳
 ━━━━━━━━━━━━━━━━━━`;
 
     let loadingMsg = null;
@@ -151,7 +151,7 @@ async function runBabaPrediction(api, event, senderID, targetID) {
     const loveScore = Math.floor(Math.random() * 101);
 
     const magicResponse = 
-`🔮 » 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`🔮 » 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ━━━━━━━━━━━━━━━━━━
 
 👤 𝗖 𝗢 𝗥: ${senderName}
