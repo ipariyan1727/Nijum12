@@ -97,7 +97,7 @@ module.exports = {
 » 🤝 𝗙𝗥𝗜𝗘𝗡𝗗 : ${info.isFriend ? "✅ Yes" : "❌ No"}
 » 🔗 𝗣𝗥𝗢𝗙𝗜𝗟𝗘 : https://facebook.com/${targetID}
 ───────────────
-» 👑 𝗕𝗢𝗧 𝗢𝗪𝗡𝗘𝗥 : 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍`;
+» 👑 𝗕𝗢𝗧 𝗢𝗪𝗡𝗘𝗥 : 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍`;
 
       if (fs.existsSync(imgPath)) {
         api.sendMessage(
