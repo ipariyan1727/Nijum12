@@ -24,7 +24,7 @@ module.exports = {
       const groupAdminIDs = threadInfo.adminIDs.map(item => item.id);
       if (!groupAdminIDs.includes(botID)) {
         const noAdminMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚠️ 𝗔𝗠𝗔𝗞𝗘 𝗚𝗥𝗢𝗨𝗣 
 » 🧭 𝗔𝗗𝗠𝗜𝗡 𝗞𝗔𝗥𝗢𝗡!
@@ -43,7 +43,7 @@ module.exports = {
 
       if (membersToKick.length === 0) {
         const noMemberMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ 𝗞𝗜𝗖𝗞 𝗞𝗔𝗥𝗔𝗥 𝗠𝗢𝗧𝗢 
 » 🥶 𝗞𝗢𝗡𝗢 𝗠𝗘𝗠𝗕𝗘𝗥 𝗡𝗘𝗜
@@ -53,7 +53,7 @@ module.exports = {
       }
 
       const startMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚠️ 𝗞𝗜𝗖𝗞𝗜𝗡𝗚 ${membersToKick.length} 
 » ⏳ 𝗠𝗘𝗠𝗕𝗘𝗥𝗦...
@@ -74,7 +74,7 @@ module.exports = {
     } catch (e) {
       console.error(e);
       const errorMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ 𝗞𝗜𝗖𝗞 𝗞𝗔𝗥𝗧𝗘 
 » 🎀 𝗦𝗢𝗠𝗢𝗦𝗬𝗔 𝗛𝗢𝗬𝗘𝗖𝗛𝗘
