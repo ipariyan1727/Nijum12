@@ -72,7 +72,8 @@ module.exports = {
       "গান বলো": ["https://files.catbox.moe/0ff74f.mp3"],
       "আরিয়ান": ["https://files.catbox.moe/ix6pbg.mp3"],
       "Ariyan": ["https://files.catbox.moe/ix6pbg.mp3"],
-      "@পি্ঁচ্চি্ঁ উ্ঁদ্ঁয়্ঁ তা্ঁহ্ঁ": ["https://files.catbox.moe/cciqsq.mp4"],
+     "I love you": ["https://files.catbox.moe/1wxcwa.mp3"],
+ "@পি্ঁচ্চি্ঁ উ্ঁদ্ঁয়্ঁ তা্ঁহ্ঁ": ["https://files.catbox.moe/cciqsq.mp4"],
       "@everyone": ["https://files.catbox.moe/stcply.mp3"],
       "নিঝুম": ["https://files.catbox.moe/3u6shs.mp3"],
       "👍": ["https://files.catbox.moe/4ojlc3.mp4"]
