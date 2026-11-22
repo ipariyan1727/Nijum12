@@ -1,6 +1,6 @@
 <!-- 🔥 NEON BANNER -->  
 <p align="center">  
-  <img src="https://i.imgur.com/C5LX7BN.gif" width="100%">  
+  <img src="https://files.catbox.moe/3nki7u.jpg" width="100%">  
 </p>  
 
 <!-- 🔥 TITLE -->  
@@ -115,7 +115,7 @@
 
 🔵 𝐅𝐀𝐂𝐄𝐁𝐎𝐎𝐊
 
-<a href="https://facebook.com/61590360434650" target="_blank">  
+<a href="https://www.facebook.com/profile.php?id=61592582982862" target="_blank">  
 <img src="https://img.shields.io/badge/Facebook-ff0000?style=for-the-badge&logo=facebook&logoColor=white">  
 </a>  
 
@@ -135,7 +135,7 @@
   <a href="https://t.me/ri_siyam" target="_blank">  
     <img src="https://img.shields.io/badge/Owner_Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white">  
   </a>
-  <a href="https://www.facebook.com/profile.php?id=61596102516084" target="_blank">  
+  <a href="https://www.facebook.com/profile.php?id=61592582982862" target="_blank">  
     <img src="https://img.shields.io/badge/Owner_Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white">  
   </a>
 </p>  
@@ -163,7 +163,7 @@
 <a href="https://github.com/siyam-sys/botV7" target="_blank">  
 <img width="30px" src="https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/github.svg">  
 </a>  
-<a href="https://www.facebook.com/profile.php?id=61594826054131" target="_blank">  
+<a href="https://www.facebook.com/profile.php?id=61592582982862" target="_blank">  
 <img width="30px" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/facebook.svg">  
 </a>  
 
