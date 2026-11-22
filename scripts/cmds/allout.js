@@ -41,7 +41,7 @@ module.exports = {
 		const isAdmin = await isUserAdmin(api, event, event.senderID);
 		if (!isAdmin) {
 			return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ 𝐏𝐄𝐑𝐌𝐈𝐒𝐒𝐈𝐎𝐍 𝐃𝐄𝐍𝐈𝐄𝐃!
 » ⚠️ 𝐎𝐧𝐥𝐲 𝐀𝐝𝐦𝐢𝐧𝐬 𝐜𝐚𝐧 𝐮𝐬𝐞 
@@ -51,7 +51,7 @@ module.exports = {
 		}
 
 		const initMsg = await api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚙️ 𝐏𝐑𝐎𝐂𝐄𝐒𝐒𝐈𝐍𝐆...
 » ⏳ 𝐋𝐞𝐚𝐯𝐢𝐧𝐠 𝐚𝐥𝐥 𝐨𝐭𝐡𝐞𝐫 𝐠𝐫𝐨𝐮𝐩𝐬, 
@@ -80,7 +80,7 @@ module.exports = {
 			}
 
 			return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🚀 𝐀𝐋𝐋-𝐎𝐔𝐓 𝐂𝐎𝐌𝐏𝐋𝐄𝐓𝐄𝐃!
 ───────────────
@@ -92,7 +92,7 @@ module.exports = {
 
 		} catch (error) {
 			return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ 𝐄𝐑𝐑𝐎𝐑!
 » ⚠️ 𝐅𝐚𝐢𝐥𝐞𝐝 𝐭𝐨 𝐟𝐞𝐭𝐜𝐡 𝐠𝐫𝐨𝐮𝐩 𝐥𝐢𝐬𝐭.
