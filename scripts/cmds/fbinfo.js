@@ -41,7 +41,7 @@ module.exports = {
         user.gender == 2 ? "Male" : "Unknown";
 
       const infoMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 👤 𝐍𝐚𝐦𝐞: ${user.name || "Unknown"}
 » 🆔 𝐔𝐈𝐃: ${uid}
@@ -56,7 +56,7 @@ module.exports = {
 
     } catch (err) {
       const errorMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚠️ 𝐄𝐫𝐫𝐨𝐫: 𝐅𝐚𝐢𝐥𝐞𝐝 𝐭𝐨 
 » ❌ 𝐟𝐞𝐭𝐜𝐡 𝐮𝐬𝐞𝐫 𝐢𝐧𝐟𝐨!
