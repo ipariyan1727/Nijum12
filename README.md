@@ -6,12 +6,12 @@
 <!-- 🔥 TITLE -->  
 <h1 align="center">  
   <img src="./dashboard/images/logo-non-bg.png" width="28px">  
-  𓆩𝐌𝐑-𝐒𝐈𝐘𝐀𝐌𓆪 𝗠𝗘𝗦𝗦𝗘𝗡𝗚𝗘𝗥 𝗖𝗛𝗔𝗧 𝗕𝗢𝗧  
+  𓆩𝐈𝐏𝐀𝐑𝐈𝐘𝐀𝐍𓆪 𝗠𝗘𝗦𝗦𝗘𝗡𝗚𝗘𝗥 𝗖𝗛𝗔𝗧 𝗕𝗢𝗧  
 </h1>  
 
 <!-- 🔥 BADGES -->  
 <p align="center">  
-  <img src="https://img.shields.io/badge/𝐈%20𝐀𝐌%20𝐒𝐈𝐘𝐀𝐌-𝐁𝐀𝐍𝐆𝐋𝐀𝐃𝐄𝐒𝐇𝐈%20𝐍𝐎𝐎𝐁%20𝐏𝐑𝐎𝐆𝐑𝐀𝐌𝐌𝐄𝐑-ff0000?style=for-the-badge&logo=github&logoColor=white">  
+  <img src="https://img.shields.io/badge/𝐈%20𝐀𝐌%20𝐀𝐑𝐈𝐘𝐀𝐍-𝐁𝐀𝐍𝐆𝐋𝐀𝐃𝐄𝐒𝐇𝐈%20𝐍𝐎𝐎𝐁%20𝐏𝐑𝐎𝐆𝐑𝐀𝐌𝐌𝐄𝐑-ff0000?style=for-the-badge&logo=github&logoColor=white">  
   <img src="https://img.shields.io/github/last-commit/siyam-sys/botV7?style=for-the-badge&color=00ff88&label=LAST%20UPDATE" />
   <img src="https://img.shields.io/github/stars/siyam-sys/botV7?style=for-the-badge&color=00ffff&label=REPO%20STARS" />
   <img src="https://komarev.com/ghpvc/?username=siyam-sys&color=00ffff&style=for-the-badge&label=PROFILE+VIEWS" />
@@ -35,7 +35,7 @@
 
 <!-- 🔥 TYPING -->  
 <p align="center">  
-  <img src="https://readme-typing-svg.herokuapp.com?color=00FF00&size=28&center=true&vCenter=true&width=600&lines=𝐈+𝐀𝐌+𝐒𝐈𝐘𝐀𝐌+𝐇𝐀𝐒𝐒𝐀𝐍;𝐈𝐓'𝐒+𝐍𝐎𝐓+𝐉𝐔𝐒𝐓+𝐀+𝐍𝐀𝐌𝐄+𝐁𝐑𝐎;𝐒𝐈𝐘𝐀𝐌+𝐈𝐒+𝐓𝐇𝐄+𝐁𝐑𝐀𝐍𝐃;𝐓𝐇𝐀𝐍𝐊+𝐘𝐎𝐔+𝐄𝐕𝐄𝐑𝐘𝐎𝐍𝐄;𝐋𝐎𝐕𝐄+𝐘𝐎𝐔+𝐀𝐋𝐋+𝐅𝐑𝐈𝐄𝐍𝐃𝐒">  
+  <img src="https://readme-typing-svg.herokuapp.com?color=00FF00&size=28&center=true&vCenter=true&width=600&lines=𝐈+𝐀𝐌+𝐈𝐏+𝐀𝐑𝐈𝐘𝐀𝐍;𝐈𝐓'𝐒+𝐍𝐎𝐓+𝐉𝐔𝐒𝐓+𝐀+𝐍𝐀𝐌𝐄+𝐁𝐑𝐎;𝐀𝐑𝐈𝐘𝐀𝐍+𝐈𝐒+𝐓𝐇𝐄+𝐁𝐑𝐀𝐍𝐃;𝐓𝐇𝐀𝐍𝐊+𝐘𝐎𝐔+𝐄𝐕𝐄𝐑𝐘𝐎𝐍𝐄;𝐋𝐎𝐕𝐄+𝐘𝐎𝐔+𝐀𝐋𝐋+𝐅𝐑𝐈𝐄𝐍𝐃𝐒">  
 </p>  
 
 ---
@@ -99,15 +99,15 @@
 
 ---
 
-- ➪ 𝐍𝐀𝐌𝐄 : 𓆩𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐒𝐀𝐍𓆪
+- ➪ 𝐍𝐀𝐌𝐄 : 𓆩𝐈𝐏 𝐀𝐑𝐈𝐘𝐀𝐍𓆪
 - ➪ 𝐑𝐄𝐋𝐈𝐆𝐈𝐎𝐍 : 𝐈𝐒𝐋𝐀𝐌
-- ➪ 𝐀𝐃𝐃𝐑𝐄𝐒𝐒 : 𝐊𝐈𝐒𝐇𝐎𝐑𝐆𝐀𝐍𝐉
+- ➪ 𝐀𝐃𝐃𝐑𝐄𝐒𝐒 : 𝐓𝐀𝐍𝐆𝐀𝐈𝐋
 - ➪ 𝐄𝐃𝐔𝐂𝐀𝐓𝐈𝐎𝐍 : 𝐒𝐓𝐔𝐃𝐄𝐍𝐓
 - ➪ 𝐑𝐄𝐋𝐀𝐓𝐈𝐎𝐍𝐒𝐇𝐈𝐏 : 𝐒𝐈𝐍𝐆𝐋𝐄
 - ➪ 🔰 𝗣𝗥𝗘𝗙𝗜𝗫 ➜ `{ , }`
 - ➪ 📊 𝗧𝗢𝗧𝗔𝗟 𝗖𝗢𝗠𝗠𝗔𝗡𝗗𝗦 ➜ 𝟐𝟓𝟎+ (Auto-Sync)
 - ➪ ⚙️ 𝗦𝗨𝗣𝗣𝗢𝗥𝗧 ➜ 𝐕𝟕 𝗕𝗢𝗧
-- ➪ 📞 +𝟴𝟴𝟬𝟭𝟳𝟴𝟲𝟭𝟯𝟴𝟭𝟱𝟳
+- ➪ 📞 +𝟗𝟔𝟔𝟓𝟕𝟐𝟑𝟕𝟑𝟔𝟗𝟑
 
 ---
 
@@ -169,7 +169,7 @@
 
 ---
 
-<h2 align="center"> -𝐒𝐈𝐘𝐀𝐌- 𝐈𝐒 𝐍𝐎𝐓 𝐀 𓆩𝐍𝐀𝐌𝐄𓆪    
+<h2 align="center"> -𝐀𝐑𝐈𝐘𝐀𝐍- 𝐈𝐒 𝐍𝐎𝐓 𝐀 𓆩𝐍𝐀𝐌𝐄𓆪    
 😈 𝐈𝐓'𝐒 𝐀 𝐁𝐑𝐀𝐍𝐃 </h2>  
 
 <h1 align="center">  
