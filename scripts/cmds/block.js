@@ -68,7 +68,7 @@ module.exports = {
 		if (args[0]?.toLowerCase() === "list") {
 			if (blockList.length === 0) {
 				return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 📭 𝐁𝐋𝐎𝐂𝐊 𝐋𝐈𝐒𝐓 𝐄𝐌𝐏𝐓𝐘
 ───────────────
@@ -76,7 +76,7 @@ module.exports = {
 				);
 			}
 
-			let msg = `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+			let msg = `» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🚫 𝐓𝐎𝐓𝐀𝐋 𝐁𝐋𝐎𝐂𝐊𝐄𝐃 : ${blockList.length}
 ───────────────\n`;
@@ -121,7 +121,7 @@ module.exports = {
 
 		if (!targetID) {
 			return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚠️ 𝐖𝐑𝐎𝐍𝐆 𝐔𝐒𝐀𝐆𝐄
 ───────────────
@@ -133,7 +133,7 @@ module.exports = {
 
 		if (targetID === senderID) {
 			return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ 𝐂𝐀𝐍𝐍𝐎𝐓 𝐁𝐋𝐎𝐂𝐊 𝐘𝐎𝐔𝐑𝐒𝐄𝐋𝐅
 ───────────────
@@ -143,7 +143,7 @@ module.exports = {
 
 		if (targetID === botID) {
 			return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ 𝐂𝐀𝐍𝐍𝐎𝐓 𝐁𝐋𝐎𝐂𝐊 
 » 🦋 𝐓𝐇𝐄 𝐁𝐎𝐓
@@ -163,7 +163,7 @@ module.exports = {
 
 			if (result.error) {
 				return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ 𝐔𝐍𝐁𝐋𝐎𝐂𝐊 𝐅𝐀𝐈𝐋𝐄𝐃
 ───────────────
@@ -178,7 +178,7 @@ module.exports = {
 			save();
 
 			return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍👑
 ───────────────
 » ✅ 𝐔𝐍𝐁𝐋𝐎𝐂𝐊𝐄𝐃 𝐒𝐔𝐂𝐂𝐄𝐒𝐒
 ───────────────
@@ -192,7 +192,7 @@ module.exports = {
 
 		if (blockList.includes(targetID)) {
 			return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚠️ 𝐀𝐋𝐑𝐄𝐀𝐃𝐘 𝐁𝐋𝐎𝐂𝐊𝐄𝐃
 ───────────────
@@ -207,7 +207,7 @@ module.exports = {
 
 		if (result.error) {
 			return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ 𝐁𝐋𝐎𝐂𝐊 𝐅𝐀𝐈𝐋𝐄𝐃
 ───────────────
@@ -222,7 +222,7 @@ module.exports = {
 		save();
 
 		return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ✅ 𝐁𝐋𝐎𝐂𝐊𝐄𝐃 𝐒𝐔𝐂𝐂𝐄𝐒𝐒
 ───────────────
@@ -260,7 +260,7 @@ module.exports = {
 
 		if (result.error) {
 			return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ 𝐔𝐍𝐁𝐋𝐎𝐂𝐊 𝐅𝐀𝐈𝐋𝐄𝐃
 ───────────────
@@ -276,7 +276,7 @@ module.exports = {
 		delete lastListMsg[threadID];
 
 		return message.reply(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ✅ 𝐔𝐍𝐁𝐋𝐎𝐂𝐊𝐄𝐃 𝐒𝐔𝐂𝐂𝐄𝐒𝐒
 ───────────────
