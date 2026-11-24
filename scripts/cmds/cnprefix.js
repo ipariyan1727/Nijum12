@@ -42,11 +42,11 @@ module.exports = {
 
     if (!isBotAdmin) {
       const noPermissionMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 😏 আগে লেবেলে আয় 
 » 👑 শুধুমাত্র বট এডমিন..
-» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+» 👑 𝐈𝐏-𝐀𝐑𝐢𝐘𝐀𝐍 👑
 » ✅ বেবহার করতে পারবেন।
 ───────────────
 » 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
@@ -57,7 +57,7 @@ module.exports = {
 
     if (!newPrefix) {
       const noPrefixMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ অনুগ্রহ করে নতুন 
 » 🤒 প্রিফিক্সটি দিন!
@@ -72,7 +72,7 @@ module.exports = {
       await threadsData.set(threadID, newPrefix, "data.prefix");
 
       const successMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ✅ এই গ্রুপের প্রিফিক্স 
 » 🎀 পরিবর্তন করা হয়েছে!
@@ -88,7 +88,7 @@ module.exports = {
     } catch (err) {
       console.error("cnPrefix Error:", err);
       const errorMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ প্রিফিক্স আপডেট 
 » ❎ করতে সমস্যা হয়েছে!
