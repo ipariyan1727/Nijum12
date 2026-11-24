@@ -74,7 +74,7 @@ async function sendPrefixInfo({ event, message }) {
     global.GoatBot && global.GoatBot.commands ? global.GoatBot.commands.size : 0
   );
 
-  const design1 = `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+  const design1 = `» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 ⚙️ 𝐏𝐑𝐄𝐅𝐈𝐗
 ╰─➤ ${sysPrefixBold}
