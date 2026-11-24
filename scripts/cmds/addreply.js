@@ -60,7 +60,7 @@ module.exports = {
 				delete customWords[key];
 				saveData(customWords);
 				return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🗑️ 𝐑𝐄𝐏𝐋𝐘 𝐃𝐄𝐋𝐄𝐓𝐄𝐃
 » 📌 𝐊𝐞𝐲𝐰𝐨𝐫𝐝: ${key}
@@ -68,7 +68,7 @@ module.exports = {
 » 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`, event.threadID, event.messageID);
 			} else {
 				return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ 𝐊𝐞𝐲𝐰𝐨𝐫𝐝 𝐍𝐨𝐭 𝐅𝐨𝐮𝐧𝐝!
 ───────────────
@@ -80,7 +80,7 @@ module.exports = {
 			customWords = {};
 			saveData(customWords);
 			return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🧹 𝐀𝐥𝐥 𝐂𝐮𝐬𝐭𝐨𝐦 𝐑𝐞𝐩𝐥𝐢𝐞𝐬 𝐂𝐥𝐞𝐚𝐫𝐞𝐝!
 ───────────────
@@ -91,7 +91,7 @@ module.exports = {
 			const keys = Object.keys(customWords);
 			if (keys.length === 0) {
 				return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 📭 𝐍𝐨 𝐂𝐮𝐬𝐭𝐨𝐦 𝐑𝐞𝐩𝐥𝐢𝐞𝐬 𝐅𝐨𝐮𝐧𝐝!
 ───────────────
@@ -121,7 +121,7 @@ module.exports = {
 				customWords[key] = reply;
 				saveData(customWords);
 				return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🗣️ 𝐀𝐔𝐓𝐎 𝐑𝐄𝐏𝐋𝐘 𝐀𝐃𝐃𝐄𝐃
 » 📌 𝐊𝐞𝐲𝐰𝐨𝐫𝐝: ${key}
@@ -132,7 +132,7 @@ module.exports = {
 		}
 
 		return api.sendMessage(
-`👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ━━━━━━━━━━━━━━
 📌 𝐀𝐃𝐃𝐑𝐄𝐏𝐋𝐘 𝐆𝐔𝐈𝐃𝐄
 
