@@ -32,7 +32,7 @@ module.exports = {
 
       if (!url) {
         const noUrlMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚠️ 𝗣𝗟𝗘𝗔𝗦𝗘 𝗣𝗥𝗢𝗩𝗜𝗗𝗘 𝗔
 » 🤦 𝗩𝗜𝗗𝗘𝗢 𝗨𝗥𝗟 𝗢𝗥 𝗥𝗘𝗣𝗟𝗬
@@ -42,7 +42,7 @@ module.exports = {
       }
 
       const loadingText = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🎧  𝗠𝗣𝟯 𝗣𝗥𝗢𝗖𝗘𝗦𝗦𝗜𝗡𝗚...
 » 🧭  𝗟𝗢𝗔𝗗𝗜𝗡𝗚... ⏳
@@ -55,7 +55,7 @@ module.exports = {
       await fs.outputFile(filePath, Buffer.from(response.data));
 
       const successMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🔊  𝗠𝗣𝗦 𝗜𝗦 𝗥𝗘𝗔𝗗𝗬 ✅
 ───────────────
@@ -75,7 +75,7 @@ module.exports = {
       if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
 
       const errorMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌  𝗙𝗔𝗜𝗟𝗘𝗗 𝗧𝗢
 » 🧭 𝗖𝗢𝗡𝗩𝗘𝗥𝗧 𝗩𝗜𝗗𝗘𝗢!
