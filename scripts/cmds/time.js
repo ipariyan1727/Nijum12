@@ -1,16 +1,15 @@
 module.exports = {
   config: {
     name: "time",
-    version: "14.0",
+    version: "14.1",
     author: "Ariyan",
     countDown: 5,
     role: 0,
-    shortDescription: "Auto time + Namaz reminder, Bangla, no card",
+    shortDescription: "Auto time + Namaz reminder, Bangla",
     category: "fun",
     guide: { en: "{p}time" }
   },
 
-  // 👇 নামাজের টাইম - বাংলাদেশ টাইম অনুযায়ী
   namazTimes: [
     { hour: 5, min: 5, name: "ফজর", msgs: [
       "ফজরের আজান হয়ে গেছে 🕌\nসবাই ঘুম থেকে উঠো, নামাজ পড়ে নাও\nফজরের নামাজে দিনটা সুন্দর হয়",
@@ -40,20 +39,22 @@ module.exports = {
   ],
 
   getBanglaTime: function () {
-    const now = new Date();
-    const dhaka = new Date(now.getTime() + (6 * 60 * 60 * 1000));
-    let h = dhaka.getUTCHours();
-    const m = dhaka.getUTCMinutes();
-    const s = dhaka.getUTCSeconds();
-    const date = dhaka.getUTCDate();
-    const month = dhaka.getUTCMonth();
-    const year = dhaka.getUTCFullYear();
-    const day = dhaka.getUTCDay();
+    // সঠিক বাংলাদেশ টাইম - সার্ভার যেখানেই থাকুক ঠিক আসবে
+    const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
+    let h = now.getHours();
+    const m = now.getMinutes();
+    const s = now.getSeconds();
+    const date = now.getDate();
+    const month = now.getMonth();
+    const year = now.getFullYear();
+    const day = now.getDay();
+
     const ampm = h >= 12 ? 'PM' : 'AM';
     const h12 = h % 12 || 12;
     const timeStr = `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} ${ampm}`;
     const daysBn = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
     const monthsBn = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+
     let msg = "";
     if (h >= 5 && h < 7) {
       const arr = ["ভোর হয়ে গেছে, সবাই ঘুম থেকে উঠো 🌅\nসকালের মিষ্টি হাওয়ায় মনটা ভালো হয়ে যাক", "ভোরের আলো ফুটেছে, নতুন দিনের শুরু ☀️\nআজকের দিনটা তোমার ভালো কাটুক", "সকাল সকাল উঠে যাও, চা খেতে আসো ☕🌅"];
@@ -77,32 +78,30 @@ module.exports = {
       const arr = ["অনেক রাত হয়ে গেছে, সবাই ঘুমাও 😴🌙\nস্বপ্নে দেখা হবে", "মাঝরাত, সবাই ঘুমিয়ে গেছে 🥺\nতুমি এখনো জেগে আছো?", "রাত অনেক হলো, ঘুমিয়ে পড়ো 💤\nসকাল বেলা আবার কথা হবে"];
       msg = arr[Math.floor(Math.random() * arr.length)];
     }
+
     const line = `🗓️ ${daysBn[day]}, ${date} ${monthsBn[month]} ${year}\n⏰ ${timeStr}`;
     return { msg, line };
   },
 
   onLoad: async function ({ api }) {
+    const self = this; // this ঠিক রাখা
     if (global.ariyanTimeAuto) clearInterval(global.ariyanTimeAuto);
     if (global.ariyanNamazAuto) clearInterval(global.ariyanNamazAuto);
     let lastNamazSent = "";
 
-    // 👇 ১ মিনিট পর পর নামাজের টাইম চেক করবে
     const checkNamaz = async () => {
       try {
-        const now = new Date();
-        const dhaka = new Date(now.getTime() + (6 * 60 * 60 * 1000));
-        const h = dhaka.getUTCHours();
-        const m = dhaka.getUTCMinutes();
-        const today = `${dhaka.getUTCDate()}-${dhaka.getUTCMonth()}-${dhaka.getUTCFullYear()}`;
-
-        for (const n of this.namazTimes) {
-          // নামাজের টাইম + ২ মিনিটের মধ্যে থাকলে পাঠাবে, একদিনে ১ বার
+        const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
+        const h = now.getHours();
+        const m = now.getMinutes();
+        const today = `${now.getDate()}-${now.getMonth()}-${now.getFullYear()}`;
+        for (const n of self.namazTimes) {
           if (h === n.hour && m >= n.min && m <= n.min + 2) {
             const key = `${today}-${n.name}`;
             if (lastNamazSent === key) continue;
             lastNamazSent = key;
             const msg = n.msgs[Math.floor(Math.random() * n.msgs.length)];
-            const { line } = this.getBanglaTime();
+            const { line } = self.getBanglaTime();
             const text = `🕌 ${n.name} নামাজের টাইম হয়ে গেছে 🕌\n\n${msg}\n\n${line}\n\n— 𝐀𝐫𝐢𝐲𝐚𝐧 💖`;
             const threads = await api.getThreadList(100, null, ["INBOX"]);
             for (const t of threads) {
@@ -115,10 +114,9 @@ module.exports = {
       } catch (e) { console.log("Namaz Error:", e.message); }
     };
 
-    // 👇 ১ ঘন্টা পর পর নরমাল টাইম মেসেজ
     const sendAuto = async () => {
       try {
-        const { msg, line } = this.getBanglaTime();
+        const { msg, line } = self.getBanglaTime();
         const text = `${msg}\n\n${line}\n\n— 𝐀𝐫𝐢𝐲𝐚𝐧 💖`;
         const threads = await api.getThreadList(100, null, ["INBOX"]);
         for (const t of threads) {
@@ -131,7 +129,7 @@ module.exports = {
 
     global.ariyanNamazAuto = setInterval(checkNamaz, 60 * 1000);
     global.ariyanTimeAuto = setInterval(sendAuto, 60 * 60 * 1000);
-    console.log("[ARIYAN] Time + Namaz Auto ON");
+    console.log("[ARIYAN] Time + Namaz Auto ON - Fixed");
   },
 
   onStart: async function ({ api, event }) {
