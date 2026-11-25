@@ -26,7 +26,7 @@ module.exports = {
     const time = now.format("h:mm A");
     const date = now.format("DD MMMM YYYY");
 
-    const images = ["https://files.catbox.moe/wrxffj.mp4"];
+    const images = [""];
     const image = images[Math.floor(Math.random() * images.length)];
 
     return message.reply({
