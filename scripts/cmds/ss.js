@@ -4,100 +4,100 @@ const path = require("path");
 const Jimp = require("jimp");
 
 module.exports = {
-  config: { name: "ss", version: "8.2", author: "SIYAM", role: 0, prefix: true, category: "utilities", cooldowns: 5 },
+  config: { name: "ss", version: "9.1", author: "SIYAM", role: 0, prefix: true, category: "utilities", cooldowns: 5 },
   onStart: async function ({ api, event }) {
     if (!event.mentions || Object.keys(event.mentions).length === 0)
       return api.sendMessage("⚠️ লিখো: ss @mention", event.threadID, event.messageID);
 
     const uid = Object.keys(event.mentions)[0];
     let name = event.mentions[uid];
+    let thumb = null;
     try {
       const info = await api.getUserInfo(uid);
-      if (info[uid]) name = info[uid].name;
+      if (info[uid]) { name = info[uid].name; thumb = info[uid].thumbSrc; }
     } catch {}
 
     try {
       const cacheDir = path.join(__dirname, "cache");
       if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
       const outPath = path.join(cacheDir, `ss_${uid}.png`);
-      const templatePath = path.join(__dirname, "template.png");
-      if (!fs.existsSync(templatePath)) return api.sendMessage("❌ template.png পাওয়া যায় নাই!", event.threadID, event.messageID);
 
-      let base = await Jimp.read(templatePath);
-      base.resize(1080, 2400);
-
-      // HD প্রোফাইল - তারটা
-      const hdUrl = `https://graph.facebook.com/${uid}/picture?width=1000&height=1000`;
-      const res = await axios.get(hdUrl, { responseType: "arraybuffer" });
-      let avatar = await Jimp.read(Buffer.from(res.data));
-
-      // ===== 1. আসল কভার খোঁজা =====
-      let coverImg = null;
+      // ===== ছবি আনা - HD না পাইলে thumb নিবে, thumb না পাইলে খালি রঙ =====
+      let avatar = null;
       try {
-        // ফেসবুক পাবলিক প্রোফাইল থেকে কভার খোঁজা
-        const profilePage = await axios.get(`https://www.facebook.com/profile.php?id=${uid}`, {
-          headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" },
-          timeout: 8000
-        });
-        const html = profilePage.data;
-        // কভারের ছবির লিংক খোঁজা
-        const coverMatch = html.match(/https:\/\/scontent[^"]*cover[^"]*/i) || html.match(/"cover[^}]*https:\/\/[^"]+/i);
-        if (coverMatch) {
-          let coverUrl = coverMatch[0].replace(/\\/g, "").split('"').pop();
-          if (coverUrl.startsWith("http")) {
-            const cRes = await axios.get(coverUrl, { responseType: "arraybuffer", timeout: 8000 });
-            coverImg = await Jimp.read(Buffer.from(cRes.data));
-          }
-        }
-      } catch (e) { console.log("Cover not found, using profile as cover"); }
-
-      if (!coverImg) {
-        // কভার না পাইলে তার প্রোফাইল দিয়াই কভার
-        coverImg = avatar.clone();
+        const hdUrl = `https://graph.facebook.com/${uid}/picture?width=1000&height=1000`;
+        const res = await axios.get(hdUrl, { responseType: "arraybuffer", timeout: 10000 });
+        avatar = await Jimp.read(Buffer.from(res.data));
+      } catch {}
+      if (!avatar && thumb) {
+        try {
+          const res2 = await axios.get(thumb, { responseType: "arraybuffer", timeout: 10000 });
+          avatar = await Jimp.read(Buffer.from(res2.data));
+        } catch {}
       }
-      coverImg.cover(1080, 750);
-      base.composite(coverImg, 0, 190);
+      if (!avatar) avatar = new Jimp(500, 500, 0x1877f2ff); // কিছুই না পাইলে নীল ছবি
 
-      // ===== 2. প্রোফাইল - তারটা =====
+      const W = 1080, H = 2100;
+      let base = new Jimp(W, H, 0xffffffff);
+
+      const fontTop = await Jimp.loadFont(Jimp.FONT_SANS_32_BLACK);
+      base.print(fontTop, 30, 20, "12:56");
+      const fontBar = await Jimp.loadFont(Jimp.FONT_SANS_64_BLACK);
+      let barName = name.toUpperCase();
+      if (barName.length > 14) barName = barName.slice(0, 14) + "...";
+      const barW = Jimp.measureText(fontBar, barName);
+      base.print(fontBar, (W - barW) / 2, 100, barName);
+      base.print(fontBar, 30, 100, "<");
+
+      // কভার - তার প্রোফাইল দিয়া
+      let cover = avatar.clone();
+      cover.cover(W, 650);
+      base.composite(cover, 0, 190);
+
+      // প্রোফাইল
       let circle = avatar.clone();
       circle.cover(380, 380);
       circle.circle();
-      const pX = (1080 - 380) / 2;
-      const pY = 700;
+      const pX = (W - 380) / 2;
+      const pY = 650;
       let border = new Jimp(400, 400, 0xffffffff);
       border.circle();
       base.composite(border, pX - 10, pY - 10);
       base.composite(circle, pX, pY);
 
-      // ===== 3. নাম - তারটা =====
-      let whiteBox = new Jimp(800, 100, 0xffffffff);
-      base.composite(whiteBox, 140, 1120);
+      // নাম
       const fontName = await Jimp.loadFont(Jimp.FONT_SANS_64_BLACK);
       let showName = name.toUpperCase();
       const nameW = Jimp.measureText(fontName, showName);
-      base.print(fontName, (1080 - nameW) / 2, 1130, showName);
+      base.print(fontName, (W - nameW) / 2, 1080, showName);
 
-      // ===== 4. ফ্রেন্ড - একজনের একেক রকম, UID দিবে না =====
-      let whiteBox2 = new Jimp(600, 70, 0xffffffff);
-      base.composite(whiteBox2, 240, 1210);
-
-      // UID দিয়া আলাদা আলাদা সংখ্যা - একই লোকের সবসময় একই আসবে
+      // ফেক ফ্রেন্ড - একজনের একেক রকম, UID না
       let hash = 0;
       for (let i = 0; i < uid.length; i++) hash = (hash * 31 + uid.charCodeAt(i)) % 100000;
-      let fakeNum = 800 + (hash % 7200); // 800 থেকে 8000 - একজনের একেক রকম
-      let fakeTxt = "";
-      if (fakeNum >= 1000) fakeTxt = (fakeNum / 1000).toFixed(1) + "K friends";
-      else fakeTxt = fakeNum + " friends";
-
+      let fakeNum = 800 + (hash % 7200);
+      let fakeTxt = fakeNum >= 1000 ? (fakeNum / 1000).toFixed(1) + "K friends" : fakeNum + " friends";
       const fontFriends = await Jimp.loadFont(Jimp.FONT_SANS_32_BLACK);
       const frW = Jimp.measureText(fontFriends, fakeTxt);
-      base.print(fontFriends, (1080 - frW) / 2, 1220, fakeTxt);
+      base.print(fontFriends, (W - frW) / 2, 1170, fakeTxt);
+
+      let blueBtn = new Jimp(480, 110, 0x1877f2ff);
+      base.composite(blueBtn, 50, 1380);
+      const fontBtnW = await Jimp.loadFont(Jimp.FONT_SANS_32_WHITE);
+      base.print(fontBtnW, 130, 1415, "Add to story");
+      let grayBtn = new Jimp(480, 110, 0xe4e6ebff);
+      base.composite(grayBtn, 550, 1380);
+      const fontBtnB = await Jimp.loadFont(Jimp.FONT_SANS_32_BLACK);
+      base.print(fontBtnB, 650, 1415, "Edit profile");
+      base.print(fontBtnB, 150, 1560, "You locked your profile");
+      base.print(fontBtnB, 150, 1750, "All");
+      base.print(fontBtnB, 450, 1750, "Photos");
+      base.print(fontBtnB, 800, 1750, "Reels");
 
       await base.writeAsync(outPath);
-      return api.sendMessage({ body: "", attachment: fs.createReadStream(outPath) }, event.threadID, () => fs.unlinkSync(outPath), event.messageID);
+      return api.sendMessage({ body: "", attachment: fs.createReadStream(outPath) }, event.threadID, () => { if (fs.existsSync(outPath)) fs.unlinkSync(outPath); }, event.messageID);
     } catch (e) {
-      console.log(e);
-      return api.sendMessage("❌ Error: " + e.message, event.threadID, event.messageID);
+      console.log("SS FULL ERROR:", e);
+      return api.sendMessage("❌ বটে সমস্যা হইছে বস, আবার চেষ্টা করো: " + e.message, event.threadID, event.messageID);
     }
   },
   onChat: async function (d) {
