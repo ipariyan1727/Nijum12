@@ -33,13 +33,13 @@ module.exports = {
 
       // 𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 
       const successVideos = [
-        "https://files.catbox.moe/xi18im.jpg",
-        "https://files.catbox.moe/xi18im.jpg"
+        "https://files.catbox.moe/dafmn9.mp4",
+        "https://files.catbox.moe/dafmn9.mp4"
       ];
 
       const failVideos = [
-        "https://files.catbox.moe/xi18im.jpg",
-        "https://files.catbox.moe/xi18im.jpg"
+        "https://files.catbox.moe/dafmn9.mp4",
+        "https://files.catbox.moe/dafmn9.mp4"
       ];
 
       // 𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 
