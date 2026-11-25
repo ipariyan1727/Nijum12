@@ -10,105 +10,104 @@ async function loadImg(url) {
   } catch { return null; }
 }
 
-async function drawCircle(ctx, url, x, y, size, borderColor, label) {
+async function circle(ctx, url, x, y, size, border) {
   const r = size / 2;
   const img = await loadImg(url);
-  // বর্ডার
   ctx.save();
-  ctx.shadowColor = borderColor; ctx.shadowBlur = 18;
-  ctx.beginPath(); ctx.arc(x, y, r + 8, 0, Math.PI * 2);
-  ctx.fillStyle = borderColor; ctx.fill();
+  ctx.shadowColor = border; ctx.shadowBlur = 12;
+  ctx.beginPath(); ctx.arc(x, y, r + 5, 0, Math.PI * 2);
+  ctx.fillStyle = border; ctx.fill();
   ctx.restore();
-
   ctx.save();
   ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
   if (img) ctx.drawImage(img, x - r, y - r, size, size);
   else { ctx.fillStyle = "#e5e7eb"; ctx.fillRect(x - r, y - r, size, size); }
   ctx.restore();
-
-  // সাদা রিং
   ctx.beginPath(); ctx.arc(x, y, r + 2, 0, Math.PI * 2);
   ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4; ctx.stroke();
-
-  // লেবেল
-  if (label) {
-    ctx.fillStyle = "#ffffff";
-    ctx.font = 'bold 20px "Segoe UI", Arial';
-    ctx.textAlign = "center";
-    // লেবেলের পিছনে ছোট কালো বক্স
-    const w = ctx.measureText(label).width + 24;
-    ctx.fillStyle = borderColor;
-    ctx.beginPath(); ctx.roundRect(x - w / 2, y + r + 12, w, 32, 16); ctx.fill();
-    ctx.fillStyle = "#fff";
-    ctx.fillText(label, x, y + r + 34);
-  }
 }
 
-async function makeWhiteCard({ gcImg, userImg, adderImg, userName, threadName, memberCount, adderName }) {
-  const W = 1200, H = 750;
+async function makeWhiteCard({ gcImg, userImg, adderImg, userName, threadName, memberCount, adderName, timeStr }) {
+  const W = 1200, H = 650;
   const canvas = createCanvas(W, H);
   const ctx = canvas.getContext('2d');
 
-  // সাদা কার্ড ব্যাকগ্রাউন্ড
-  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+  // সাদা ব্যাকগ্রাউন্ড - স্ক্রিনশটের কালোটার উল্টা
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath(); ctx.roundRect(0, 0, W, H, 30); ctx.fill();
 
-  // পিংক বর্ডার
-  ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 10;
-  ctx.strokeRect(10, 10, W - 20, H - 20);
-  ctx.strokeStyle = "#fbcfe8"; ctx.lineWidth = 4;
-  ctx.strokeRect(28, 28, W - 56, H - 56);
+  // বর্ডার
+  ctx.strokeStyle = "#e5e7eb"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(2, 2, W - 4, H - 4, 30); ctx.stroke();
 
-  // উপরে ডিজাইন লাইন
-  ctx.fillStyle = "#fdf2f8"; ctx.fillRect(30, 30, W - 60, 110);
-  ctx.fillStyle = "#be185d";
-  ctx.font = 'bold 38px "Segoe UI", Arial';
+  // মাঝখানে ভাগ করা লাইন
+  ctx.strokeStyle = "#e5e7eb"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(450, 30); ctx.lineTo(450, H - 30); ctx.stroke();
+
+  // ===== বাম পাশ - NEW MEMBER ( স্ক্রিনশটের মতো ) =====
   ctx.textAlign = "center";
-  ctx.fillText("✨  আসসালামু আলাইকুম  ✨", W / 2, 105);
+  ctx.fillStyle = "#9ca3af";
+  ctx.font = 'bold 24px "Segoe UI", Arial';
+  ctx.fillText("N E W   M E M B E R", 225, 70);
 
-  // ১. গ্রুপের ডিপি - উপরে
-  await drawCircle(ctx, gcImg, W / 2, 230, 170, "#ec4899", "GROUP");
+  // নতুন মেম্বারের ডিপি - বড় গোল
+  await circle(ctx, userImg, 225, 270, 300, "#22c55e");
 
-  // গ্রুপের নাম
-  ctx.fillStyle = "#1f2937";
-  ctx.font = 'bold 30px "Segoe UI", Arial';
-  ctx.fillText(threadName, W / 2, 360);
+  // নাম
+  ctx.fillStyle = "#111827";
+  ctx.font = 'bold 36px "Segoe UI", Arial';
+  ctx.fillText(userName, 225, 490);
 
-  // ২. যাকে এড করবে তার ডিপি - মাঝখানে বড়
-  await drawCircle(ctx, userImg, W / 2, 500, 220, "#22c55e", "NEW MEMBER");
+  // Member No - সবুজ বাটন
+  const pill = `${memberCount}th Member`;
+  ctx.fillStyle = "#dcfce7";
+  const pw = ctx.measureText(pill).width + 40;
+  ctx.beginPath(); ctx.roundRect(225 - pw / 2, 515, pw, 42, 21); ctx.fill();
+  ctx.fillStyle = "#16a34a";
+  ctx.font = 'bold 22px "Segoe UI", Arial';
+  ctx.fillText(pill, 225, 543);
 
-  // নিচে ২টা নাম - বামে নতুন মেম্বার, ডানে এডার
-  // ৩. যে এড করবে তার ডিপি - ডান নিচে
-  await drawCircle(ctx, adderImg, W - 150, H - 120, 130, "#3b82f6", "ADDED BY");
-
-  // বাম নিচে ইনফো
+  // ===== ডান পাশ - Welcome To Our Group =====
   ctx.textAlign = "left";
   ctx.fillStyle = "#111827";
-  ctx.font = 'bold 30px "Segoe UI", Arial';
-  ctx.fillText(userName, 60, H - 160);
-  ctx.fillStyle = "#6b7280";
-  ctx.font = '22px "Segoe UI", Arial';
-  ctx.fillText(`Member #${memberCount}`, 60, H - 125);
-  ctx.fillStyle = "#be185d";
-  ctx.font = 'bold 22px "Segoe UI", Arial';
-  ctx.fillText(`Added by: ${adderName}`, 60, H - 90);
+  ctx.font = 'bold 42px "Segoe UI", Arial';
+  ctx.fillText("Welcome To Our Group", 490, 90);
 
-  // উপরে কোণায় ফুল
-  ctx.font = '32px Arial'; ctx.textAlign = "left";
-  ctx.fillText("🌸", 45, 70);
-  ctx.textAlign = "right";
-  ctx.fillText("🌸", W - 45, 70);
+  // নিচে ছোট লাইন
+  ctx.fillStyle = "#22c55e";
+  ctx.fillRect(490, 105, 180, 4);
+
+  // গ্রুপের ডিপি + গ্রুপ নাম
+  await circle(ctx, gcImg, 550, 230, 110, "#ec4899");
+  ctx.fillStyle = "#6b7280";
+  ctx.font = 'bold 20px "Segoe UI", Arial';
+  ctx.fillText("GROUP", 630, 200);
+  ctx.fillStyle = "#111827";
+  ctx.font = 'bold 30px "Segoe UI", Arial';
+  ctx.fillText(threadName, 630, 235);
+  ctx.fillStyle = "#9ca3af";
+  ctx.font = '20px "Segoe UI", Arial';
+  ctx.fillText(`🕒 ${timeStr}`, 630, 265);
+
+  // যে এড করবে তার ডিপি + নাম
+  ctx.fillStyle = "#6b7280";
+  ctx.font = 'bold 20px "Segoe UI", Arial';
+  ctx.fillText("ADDED BY", 630, 360);
+  await circle(ctx, adderImg, 550, 420, 100, "#3b82f6");
+  ctx.fillStyle = "#111827";
+  ctx.font = 'bold 28px "Segoe UI", Arial';
+  ctx.fillText(adderName, 630, 430);
+
+  // নিচে ছোট লেখা
+  ctx.fillStyle = "#9ca3af";
+  ctx.font = '18px "Segoe UI", Arial';
+  ctx.fillText("Enjoy Your Stay  •  Stay Active", 490, 560);
 
   return canvas.toBuffer();
 }
 
 module.exports = {
-  config: {
-    name: "welcome",
-    version: "6.0",
-    author: "ARIYAN",
-    category: "events"
-  },
-
+  config: { name: "welcome", version: "7.0", author: "ARIYAN", category: "events" },
   onStart: async ({ threadsData, event, message, usersData, api }) => {
     if (event.logMessageType !== "log:subscribe") return;
     try {
@@ -140,8 +139,8 @@ module.exports = {
 
       const tempDir = path.join(__dirname, '..', '..', 'temp');
       await fs.ensureDir(tempDir);
-      const buffer = await makeWhiteCard({ gcImg: groupImage, userImg: userAvatar, adderImg: adderAvatar, userName, threadName, memberCount, adderName });
-      const tempPath = path.join(tempDir, `welcome_white_${Date.now()}.png`);
+      const buffer = await makeWhiteCard({ gcImg: groupImage, userImg: userAvatar, adderImg: adderAvatar, userName, threadName, memberCount, adderName, timeStr });
+      const tempPath = path.join(tempDir, `welcome_white2_${Date.now()}.png`);
       fs.writeFileSync(tempPath, buffer);
 
       await message.reply({
@@ -182,16 +181,11 @@ ${userName}
 𓆩»̶̶͓͓͓̽̽̽𝆠꯭፝֟𝐍𝐈𝐉𝐇𝐔𝐌 𝐂𝐇𝐀𝐓 𝐁𝐎𝐓𓆪🎀
 ━━━━━━━━━━━━━━━━━━━`,
         attachment: fs.createReadStream(tempPath),
-        mentions: [
-          { tag: userName, id: addedUserId },
-          { tag: adderName, id: adderId }
-        ]
+        mentions: [{ tag: userName, id: addedUserId }, { tag: adderName, id: adderId }]
       });
-
       setTimeout(() => { if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath); }, 10000);
-
     } catch (e) {
-      console.error("[White Card Error]:", e);
+      console.error("[White Card 2 Error]:", e);
       const u = event.logMessageData.addedParticipants[0];
       await message.send({ body: `🌸 Welcome ${u.fullName} 💖` });
     }
