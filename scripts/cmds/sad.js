@@ -23,6 +23,7 @@ if (!fs.existsSync(sab2CacheDir)) {
 }
 const videoData = [
 
+  { url: "https://files.catbox.moe/o3e70m.mp4", text: "হাসিটা সবার জন্য, কষ্টটা শুধু আমার জন্য..!! 🥀💔" },
   { url: "https://files.catbox.moe/2ii8c7.mp4", text: "কিছু গল্প কখনো শেষ হয় না, শুধু চরিত্রগুলো বদলে যায়..!! 🥀" },
 
   { url: "https://files.catbox.moe/ah0s9r.mp4", text: "সবচেয়ে কঠিন হলো কারো অবহেলা পাওয়ার পরও তাকেই ভালোবেসে যাওয়া..!! 💔" },
