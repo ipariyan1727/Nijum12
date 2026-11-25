@@ -4,7 +4,7 @@ module.exports = {
   config: {
     name: "antiunsend",
     version: "5.0.0",
-    author: "ARIYAN",
+    author: "ᴍ~ʀ__ʀᴀʏʜᴀɴ ɪꜱʟᴀᴍ ʀᴜʙʟᴇ 👑",
     category: "events",
     description: "কেউ মেসেজ ডিলিট দিলে ধরে ফেলবে - নতুন স্টাইল"
   },
@@ -19,7 +19,6 @@ module.exports = {
       if (event.logMessageType === "log:unSend") {
         const deletedID = event.logMessageData.messageID;
         const deletedMsg = cache.get(deletedID);
-
         if (!deletedMsg) return;
 
         const deleterID = event.author;
@@ -50,30 +49,35 @@ module.exports = {
 
         const caption =
 `╔════════════════════╗
-😏 𝐀𝐍𝐓𝐈 - 𝐔𝐍𝐒𝐄𝐍𝐃 😏
+   😏 𝐀𝐍𝐓𝐈 - 𝐔𝐍𝐒𝐄𝐍𝐃 😏
 ╚════════════════════╝
+
 ┌─── 🕵️ ধরা খাইছো ───┐
 │
-│ 👤 নাম : ${deleterName}
-│ 🆔 UID : ${deleterID}
-│ 📦 টাইপ : ${typeText}
+│  👤 নাম : ${deleterName}
+│  🆔 UID : ${deleterID}
+│  📦 টাইপ : ${typeText}
 │
 └─────────────────────┘
+
 ┌─── 💬 ডিলিট করা মেসেজ ───┐
 │
-│ ${deletedMsg.body || "( শুধু ছবি / ভিডিও / ভয়েস ছিলো )"}
+│  ${deletedMsg.body || "( শুধু ছবি / ভিডিও / ভয়েস ছিলো )"}
 │
 └─────────────────────┘
+
 ┌─── 🕒 সময় ───┐
 │
-│ ⏰ ${time}
-│ 📅 ${date}
+│  ⏰ ${time}
+│  📅 ${date}
 │
 └─────────────────────┘
+
 ✦ ভাবছিলা ডিলিট দিলে বাঁচবা?
 ✦ আমি থাকতে মেসেজ গায়েব হবে না 😎
+
 ┌────────────────────┐
-│ ❥ 𝙰𝚁𝙸𝚈𝙰𝙽 👑
+│  ❥ 𝐈𝐏- 𝐀𝐑𝐈𝐘𝐀𝐍 👑
 └────────────────────┘`;
 
         if (deletedMsg.attachments && deletedMsg.attachments.length > 0) {
@@ -96,6 +100,7 @@ module.exports = {
           body: event.body || "",
           attachments: event.attachments || []
         });
+
         // 1000 এর বেশি হলে পুরনো ডিলিট
         if (cache.size > 1000) {
           const first = cache.keys().next().value;
