@@ -23,10 +23,10 @@ module.exports = {
     const LOCKED_AUTHOR = "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍";
     if (module.exports.config.author !== LOCKED_AUTHOR) {
       return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⛔ FILE LOCKED
-» ❌ সিয়াম ভাই এর নাম 
+» ❌ আরিয়ান ভাই এর নাম 
 » 🤦 পরিবর্তন করা হয়েছে!
 » ⚠️ এই কমান্ডটি নষ্ট করা হলো।
 ───────────────
@@ -40,7 +40,7 @@ module.exports = {
 
     if (!isAllowed) {
       return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🛑 ACCESS DENIED
 » 🙅‍♂️ এই কমান্ডটি শুধু
@@ -51,7 +51,7 @@ module.exports = {
     }
 
     const menuMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚙️ BOT CONFIG MENU
 ───────────────
@@ -101,7 +101,7 @@ module.exports = {
 
     if (senderID !== author) {
       return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚠️ আপনি এই মেনুটি 
 » 🚫 সিলেক্ট করতে পারবেন না!
@@ -116,7 +116,7 @@ module.exports = {
 
       if (['1', '01'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 📝 BIO EDITOR
 » ✍️ Bio পরিবর্তন করতে টেক্সট লিখুন।
@@ -134,7 +134,7 @@ module.exports = {
 
       else if (['2', '02'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🏷️ NICKNAME EDITOR
 » ✍️ নতুন Nickname লিখে Reply দিন।
@@ -153,7 +153,7 @@ module.exports = {
         const list = await api.getThreadList(20, null, ["PENDING"]);
         let txt = list.map(t => `📌 Name: ${t.name}\n🆔 ID: ${t.threadID}\n💬 Msg: ${t.snippet}`).join("\n\n") || "কোনো পেন্ডিং মেসেজ নেই।";
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 📩 PENDING LIST
 ───────────────
@@ -166,7 +166,7 @@ ${txt}
         const list = await api.getThreadList(20, null, ["OTHER"]);
         let txt = list.map(t => `📌 Name: ${t.name}\n🆔 ID: ${t.threadID}\n💬 Msg: ${t.snippet}`).join("\n\n") || "কোনো Unread মেসেজ নেই।";
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 👁️ UNREAD MESSAGES
 ───────────────
@@ -179,7 +179,7 @@ ${txt}
         const list = await api.getThreadList(20, null, ["SPAM"]);
         let txt = list.map(t => `📌 Name: ${t.name}\n🆔 ID: ${t.threadID}`).join("\n\n") || "কোনো Spam মেসেজ নেই।";
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🚫 SPAM MESSAGES
 ───────────────
@@ -190,7 +190,7 @@ ${txt}
 
       else if (['6', '06'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🖼️ AVATAR CHANGER
 » 📸 ছবির লিংক অথবা ছবি পাঠিয়ে 
@@ -208,7 +208,7 @@ ${txt}
 
       else if (['7', '07'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🛡️ AVATAR SHIELD
 » 🟢 Shield অন করতে 'on' লিখুন
@@ -226,7 +226,7 @@ ${txt}
 
       else if (['8', '08'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🔕 BLOCK USER
 » 🆔 যাকে ব্লক করতে চান তার UID লিখে Reply দিন।
@@ -243,7 +243,7 @@ ${txt}
 
       else if (['9', '09'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🔔 UNBLOCK USER
 » 🆔 যাকে আনব্লক করতে চান তার UID লিখে Reply দিন।
@@ -260,7 +260,7 @@ ${txt}
 
       else if (['10'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 📌 CREATE POST
 » ✍️ পোস্টের বিষয়বস্তু লিখে 
@@ -278,7 +278,7 @@ ${txt}
 
       else if (['11'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🗑️ DELETE POST
 » 🆔 যে পোস্ট ডিলিট করতে চান তার Post ID লিখে Reply দিন।
@@ -295,7 +295,7 @@ ${txt}
 
       else if (['12'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 💬 COMMENT POST (USER)
 » 🔗 Post ID এবং কমেন্ট লিখুন (ফরম্যাট: PostID | কমেন্ট)
@@ -312,7 +312,7 @@ ${txt}
 
       else if (['13'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 👨‍👩‍👧‍👦 COMMENT POST (GROUP)
 » 🔗 Post ID এবং কমেন্ট লিখুন (ফরম্যাট: PostID | কমেন্ট)
@@ -329,7 +329,7 @@ ${txt}
 
       else if (['14'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 💖 DROP FEELINGS
 » 🔗 Post ID এবং রিয়েকশন লিখুন (LIKE, LOVE, CARE, HAHA, WOW, SAD, ANGRY)
@@ -347,7 +347,7 @@ ${txt}
 
       else if (['15'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 👥 ADD FRIEND
 » 🆔 যাকে ফ্রেন্ড রিকুয়েস্ট পাঠাতে চান তার UID লিখে Reply দিন।
@@ -364,7 +364,7 @@ ${txt}
 
       else if (['16'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ✅ ACCEPT FRIEND REQUEST
 » 🆔 ফ্রেন্ড রিকুয়েস্ট একসেপ্ট করতে UID লিখে Reply দিন।
@@ -381,7 +381,7 @@ ${txt}
 
       else if (['17'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ DECLINE FRIEND REQUEST
 » 🆔 রিকুয়েস্ট ডিলিট করতে UID লিখে Reply দিন।
@@ -398,7 +398,7 @@ ${txt}
 
       else if (['18'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🚶 UNFRIEND UID
 » 🆔 আনফ্রেন্ড করতে ইউজার UID লিখে Reply দিন।
@@ -415,7 +415,7 @@ ${txt}
 
       else if (['19'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 📤 SEND MESSAGE VIA UID
 » 💬 UID এবং মেসেজ লিখুন (ফরম্যাট: UID | মেসেজ)
@@ -432,7 +432,7 @@ ${txt}
 
       else if (['20'].includes(choice)) {
         return api.sendMessage(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 💻 NOTE CODE
 » 📝 এখানে আপনার নোট/কোড লিখে Reply দিলে তা সেভ হবে।
@@ -449,7 +449,7 @@ ${txt}
 
       else if (['21'].includes(choice)) {
         sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🚪 LOGGING OUT
 » ⚠️ বট অ্যাকাউন্টটি সফলভাবে 
@@ -464,14 +464,14 @@ ${txt}
       const bioText = body.toLowerCase() === 'delete' ? '' : body;
       api.changeBio(bioText, false, (err) => {
         if (err) return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ BIO UPDATE FAILED
 » ☠️ Bio পরিবর্তন করতে সমস্যা হয়েছে!
 ───────────────
 » 🧚‍♀️ ‿NIJHUM CHATBOT`);
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🎉 BIO UPDATED
 » 📝 Bio সফলভাবে আপডেট করা হয়েছে!
@@ -483,14 +483,14 @@ ${txt}
     else if (type === 'changeNickname') {
       api.changeNickname(body, threadID, botID, (err) => {
         if (err) return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ NICKNAME CHANGE FAILED
 » ☠️ Nickname পরিবর্তন করতে সমস্যা হয়েছে!
 ───────────────
 » 🧚‍♀️ ‿NIJHUM CHATBOT`);
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🎉 NICKNAME CHANGED
 » 🏷️ Nickname সফলভাবে পরিবর্তন করা হয়েছে!
@@ -502,7 +502,7 @@ ${txt}
     else if (type === 'changeAvatar') {
       let url = (attachments && attachments[0] && attachments[0].url) || body;
       if (!url) return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚠️ INVALID INPUT
 » 📸 অনুগ্রহ করে ছবির লিঙ্ক অথবা পিকচার দিন!
@@ -513,14 +513,14 @@ ${txt}
         const stream = (await axios.get(url, { responseType: "stream" })).data;
         api.changeAvatar(stream, "", (err) => {
           if (err) return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ AVATAR FAILED
 » ☠️ Avatar পরিবর্তন করতে সমস্যা হয়েছে!
 ───────────────
 » 🧚‍♀️ ‿NIJHUM CHATBOT`);
           return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🎉 AVATAR UPDATED
 » 🎀 Avatar সফলভাবে আপডেট করা হয়েছে!
@@ -529,7 +529,7 @@ ${txt}
         });
       } catch (e) {
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ DOWNLOAD ERROR
 » ☠️ ছবি ডাউনলোড করতে সমস্যা হয়েছে!
@@ -542,7 +542,7 @@ ${txt}
       const shield = body.toLowerCase() === 'on';
       api.shareContact(shield, botID, (err) => {
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🎉 AVATAR SHIELD
 » 🛡️ Shield স্ট্যাটাস আপডেট করা হয়েছে!
@@ -554,14 +554,14 @@ ${txt}
     else if (type === 'blockUser') {
       api.changeBlockedStatus(body.trim(), true, (err) => {
         if (err) return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ BLOCK FAILED
 » ☠️ ইউজার ব্লক করতে সমস্যা হয়েছে!
 ───────────────
 » 🧚‍♀️ ‿NIJHUM CHATBOT`);
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ✅ USER BLOCKED
 » 🔕 ইউজার সফলভাবে ব্লক করা হয়েছে!
@@ -573,14 +573,14 @@ ${txt}
     else if (type === 'unblockUser') {
       api.changeBlockedStatus(body.trim(), false, (err) => {
         if (err) return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ UNBLOCK FAILED
 » ☠️ ইউজার আনব্লক করতে সমস্যা হয়েছে!
 ───────────────
 » 🧚‍♀️ ‿NIJHUM CHATBOT`);
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ✅ USER UNBLOCKED
 » 🔔 ইউজার সফলভাবে আনব্লক করা হয়েছে!
@@ -613,14 +613,14 @@ ${txt}
 
       api.httpPost('https://www.facebook.com/api/graphql/', form, (e, i) => {
         if (e) return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ POST FAILED
 » ☠️ পোস্ট তৈরি করতে সমস্যা হয়েছে!
 ───────────────
 » 🧚‍♀️ ‿NIJHUM CHATBOT`);
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🎉 POST CREATED
 » 🎀 পোস্ট সফলভাবে তৈরি হয়েছে!
@@ -632,7 +632,7 @@ ${txt}
     else if (type === 'commentPost') {
       const [postID, commentText] = body.split('|').map(s => s.trim());
       if (!postID || !commentText) return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚠️ INVALID FORMAT
 » 📌 ফরম্যাট অনুসরণ করুন: PostID | কমেন্ট
@@ -641,7 +641,7 @@ ${txt}
 
       api.setMessageReaction("💬", postID, (err) => {
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🎉 COMMENT SUBMITTED
 » 💬 কমেন্ট প্রসেস করা হয়েছে!
@@ -657,7 +657,7 @@ ${txt}
 
       api.setMessageReaction(reaction, postID, (err) => {
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🎉 REACTION DROPPED
 » 💖 রিয়েকশন প্রদান করা হয়েছে!
@@ -669,7 +669,7 @@ ${txt}
     else if (type === 'addFriend') {
       api.handleFriendRequest(body.trim(), true, (err) => {
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ✅ FRIEND REQUEST SENT
 » 👥 ফ্রেন্ড রিকুয়েস্ট পাঠানো হয়েছে!
@@ -681,7 +681,7 @@ ${txt}
     else if (type === 'acceptFriend') {
       api.handleFriendRequest(body.trim(), true, (err) => {
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ✅ REQUEST ACCEPTED
 » 🎉 ফ্রেন্ড রিকুয়েস্ট একসেপ্ট করা হয়েছে!
@@ -693,7 +693,7 @@ ${txt}
     else if (type === 'declineFriend') {
       api.handleFriendRequest(body.trim(), false, (err) => {
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ REQUEST DECLINED
 » 🗑️ ফ্রেন্ড রিকুয়েস্ট রিমুভ করা হয়েছে!
@@ -705,14 +705,14 @@ ${txt}
     else if (type === 'unfriendUser') {
       api.unfriend(body.trim(), (err) => {
         if (err) return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ UNFRIEND FAILED
 » ☠️ আনফ্রেন্ড করতে সমস্যা হয়েছে!
 ───────────────
 » 🧚‍♀️ ‿NIJHUM CHATBOT`);
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🎉 UNFRIENDED SUCCESS
 » 🚶 ইউজারকে আনফ্রেন্ড করা হয়েছে!
@@ -724,7 +724,7 @@ ${txt}
     else if (type === 'sendMsgUID') {
       const [targetUID, msgText] = body.split('|').map(s => s.trim());
       if (!targetUID || !msgText) return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚠️ INVALID FORMAT
 » 📌 ফরম্যাট অনুসরণ করুন: UID | মেসেজ
@@ -733,14 +733,14 @@ ${txt}
 
       api.sendMessage(msgText, targetUID, (err) => {
         if (err) return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ SEND FAILED
 » ☠️ মেসেজ পাঠাতে সমস্যা হয়েছে!
 ───────────────
 » 🧚‍♀️ ‿NIJHUM CHATBOT`);
         return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ✅ MESSAGE SENT
 » 📤 মেসেজ সফলভাবে পাঠানো হয়েছে!
@@ -751,7 +751,7 @@ ${txt}
 
     else if (type === 'noteCode') {
       return sendMsg(
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 📝 CODE NOTED
 » 💻 আপনার তথ্যটি সফলভাবে সংরক্ষিত হয়েছে:
