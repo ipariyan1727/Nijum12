@@ -21,10 +21,10 @@ module.exports = {
 
     if (module.exports.config.author !== LOCKED_AUTHOR) {
       const lockMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⛔ 𝗙𝗜𝗟𝗘 𝗟𝗢𝗖𝗞𝗘𝗗
-» ❌ সিয়াম ভাই এর নাম 
+» ❌ আরিয়ান ভাই এর নাম 
 » 🤦 পরিবর্তন করা হয়েছে!
 » ⚠️ এই কমান্ডটি নষ্ট করা হলো।
 ───────────────
@@ -36,13 +36,13 @@ module.exports = {
         event.messageID
       );
     }
-    //𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍
+    //𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍
 
     const url = args[0];
 
     if (!url) {
       const usageMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⚠️ অনুগ্রহ করে একটি 
 » ❌ 𝗗𝗶𝗿𝗲𝗰𝘁 𝗟𝗶𝗻𝗸 দিন।
@@ -70,7 +70,7 @@ module.exports = {
 
     if (!supported.includes(ext)) {
       const unsupportedMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ 𝗨𝗻𝘀𝘂𝗽𝗽𝗼𝗿𝘁𝗲𝗱 𝗙𝗶𝗹𝗲 𝗧𝘆𝗽𝗲!
 ───────────────
@@ -91,7 +91,7 @@ module.exports = {
 
     try {
       const loadingText = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ⏳ 𝗗𝗼𝘄𝗻𝗹𝗼𝗮𝗱𝗶𝗻𝗴...
 » 🚀 অনুগ্রহ করে কিছুক্ষণ 
@@ -114,7 +114,7 @@ module.exports = {
       api.unsendMessage(loadingMsg.messageID);
 
       const successMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » 🎉 𝗗𝗼𝘄𝗻𝗹𝗼𝗮𝗱 𝗖𝗼𝗺𝗽𝗹𝗲𝘁𝗲!
 » 📁 ফাইল: ${fileName}
@@ -133,7 +133,7 @@ module.exports = {
     } catch (err) {
       console.error(err);
       const errorMsg = 
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`» 👑 𝐈𝐏-𝐀𝐑𝐈𝐘𝐀𝐍 👑
 ───────────────
 » ❌ ডাউনলোড ব্যর্থ হয়েছে!
 » 💥 লিংকটি ভুল বা 𝗗𝗶𝗿𝗲𝗰𝘁 
