@@ -1,136 +1,184 @@
+const { createCanvas, loadImage } = require('canvas');
+const fs = require('fs-extra');
+const path = require('path');
 const axios = require("axios");
-const fs = require("fs-extra");
-const path = require("path");
+
+// নতুন ব্যাকগ্রাউন্ড - নতুন লুক
+const backgroundImages = [
+  "https://i.imgur.com/8Qm5q3R.jpeg",
+  "https://i.imgur.com/3t6Kq3b.jpeg",
+  "https://i.imgur.com/mtSrSYh.jpeg",
+  "https://i.imgur.com/LwoDuzZ.jpeg",
+  "https://i.imgur.com/XVRFwns.jpeg"
+];
+
+const bgCache = new Map();
+async function getBg(url) {
+  if (bgCache.has(url)) return bgCache.get(url);
+  try {
+    const res = await axios.get(url, { responseType: "arraybuffer", headers: { "User-Agent": "Mozilla/5.0" } });
+    const img = await loadImage(Buffer.from(res.data));
+    bgCache.set(url, img);
+    return img;
+  } catch { return null; }
+}
+
+async function circleImg(ctx, url, x, y, size, color) {
+  const r = size / 2;
+  try {
+    const res = await axios.get(url, { responseType: "arraybuffer", headers: { "User-Agent": "Mozilla/5.0" } });
+    const img = await loadImage(Buffer.from(res.data));
+    // গ্লো বর্ডার
+    ctx.save();
+    ctx.shadowColor = color; ctx.shadowBlur = 25;
+    ctx.beginPath(); ctx.arc(x, y, r + 6, 0, Math.PI * 2);
+    ctx.fillStyle = color; ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(img, x - r, y - r, size, size);
+    ctx.restore();
+    // সাদা রিং
+    ctx.beginPath(); ctx.arc(x, y, r + 2, 0, Math.PI * 2);
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4; ctx.stroke();
+  } catch {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = color; ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = `bold ${r}px Arial`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("?", x, y);
+  }
+}
+
+async function makeCard({ gcImg, userImg, adderImg, userName, threadName, memberCount, adderName, greet, timeStr }) {
+  const W = 1100, H = 650;
+  const canvas = createCanvas(W, H);
+  const ctx = canvas.getContext('2d');
+
+  const bg = await getBg(backgroundImages[Math.floor(Math.random() * backgroundImages.length)]);
+  if (bg) ctx.drawImage(bg, 0, 0, W, H);
+  else { ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, W, H); }
+
+  // ডার্ক লেয়ার
+  ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(0, 0, W, H);
+
+  // উপরে গ্রুপের লোগো ছোট করে + গ্রুপ নাম
+  await circleImg(ctx, gcImg, 90, 85, 110, "#f472b6");
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#fff";
+  ctx.font = 'bold 32px "Segoe UI", Arial';
+  ctx.fillText(threadName, 170, 75);
+  ctx.fillStyle = "#fda4af";
+  ctx.font = '22px "Segoe UI", Arial';
+  ctx.fillText(`${greet}  •  ${timeStr}`, 170, 110);
+
+  // মাঝখানে মেম্বারের বড় ছবি
+  await circleImg(ctx, userImg, W / 2, 280, 240, "#22c55e");
+
+  // WELCOME
+  ctx.textAlign = "center";
+  ctx.font = 'bold 62px "Segoe UI", Arial';
+  const grad = ctx.createLinearGradient(W / 2 - 220, 0, W / 2 + 220, 0);
+  grad.addColorStop(0, "#f472b6"); grad.addColorStop(0.5, "#a78bfa"); grad.addColorStop(1, "#22c55e");
+  ctx.fillStyle = grad;
+  ctx.fillText("✦ WELCOME ✦", W / 2, 470);
+
+  // নাম
+  ctx.fillStyle = "#ffffff";
+  ctx.font = 'bold 42px "Segoe UI", Arial';
+  ctx.fillText(userName, W / 2, 520);
+
+  // নিচে বক্স
+  ctx.fillStyle = "rgba(255,255,255,0.12)";
+  ctx.beginPath(); ctx.roundRect(W / 2 - 320, 545, 640, 70, 20); ctx.fill();
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = 'bold 24px "Segoe UI", Arial';
+  ctx.fillText(`Member #${memberCount}   •   Added by ${adderName}`, W / 2, 590);
+
+  // ডানে নিচে যে এড করছে তার ছবি
+  await circleImg(ctx, adderImg, W - 85, H - 85, 90, "#3b82f6");
+
+  return canvas.toBuffer();
+}
 
 module.exports = {
   config: {
     name: "welcome",
-    version: "6.0.0",
+    version: "4.0",
     author: "ARIYAN",
-    countDown: 5,
-    role: 0,
-    description: "Welcome with group logo + member logo auto",
     category: "events"
   },
 
-  onStart: async function () {},
-
-  onEvent: async function ({ api, event }) {
+  onStart: async ({ threadsData, event, message, usersData, api }) => {
     if (event.logMessageType !== "log:subscribe") return;
-
-    const threadID = event.threadID;
-    const added = event.logMessageData.addedParticipants;
-    const adderID = event.author;
-
-    if (added.some(u => u.userFbId == api.getCurrentUserID())) return;
-
-    // গ্রুপের নাম + গ্রুপের লোগো অটো
-    let groupName = "আমাদের গ্রুপ";
-    let memberCount = "?";
-    let groupLogo = null;
     try {
-      const info = await api.getThreadInfo(threadID);
-      groupName = info.threadName;
-      memberCount = info.participantIDs.length;
-      groupLogo = info.imageSrc; // গ্রুপের লোগো
-    } catch {}
+      const threadID = event.threadID;
+      const addedUser = event.logMessageData.addedParticipants[0];
+      const addedUserId = addedUser.userFbId;
+      const userName = addedUser.fullName;
+      const botID = api.getCurrentUserID();
+      if (addedUserId === botID) return;
 
-    // টাইম অটো
-    const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
-    const hour = now.getHours();
-    let hour12 = hour % 12 || 12;
-    let ampm = hour >= 12 ? "PM" : "AM";
-    let minute = now.getMinutes().toString().padStart(2, "0");
-    const timeStr = `${hour12}:${minute} ${ampm}`;
+      const threadInfo = await threadsData.get(threadID) || {};
+      const threadName = threadInfo.threadName || "Group";
+      const memberCount = threadInfo.members ? (Array.isArray(threadInfo.members) ? threadInfo.members.length : Object.keys(threadInfo.members).length) : 1;
 
-    for (const user of added) {
-      const newID = user.userFbId;
-      const newName = user.fullName;
+      const adderId = event.author;
+      const [userAvatar, adderAvatar, adderName] = await Promise.all([
+        usersData.getAvatarUrl(addedUserId),
+        usersData.getAvatarUrl(adderId),
+        usersData.getName(adderId)
+      ]);
+      const groupImage = threadInfo.imageSrc || 'https://i.imgur.com/7Qk8k6c.png';
 
-      let adderName = "একজন বন্ধু";
-      try {
-        const adderInfo = await api.getUserInfo(adderID);
-        adderName = adderInfo[adderID].name;
-      } catch {}
+      // টাইম + শুভেচ্ছা অটো
+      const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
+      const hour = now.getHours();
+      let hour12 = hour % 12 || 12;
+      let ampm = hour >= 12 ? "PM" : "AM";
+      let minute = now.getMinutes().toString().padStart(2, "0");
+      const timeStr = `${hour12}:${minute} ${ampm}`;
+      let greet = "🌙 শুভ রাত্রি";
+      if (hour >= 5 && hour < 12) greet = "🌅 শুভ সকাল";
+      else if (hour >= 12 && hour < 15) greet = "☀️ শুভ দুপুর";
+      else if (hour >= 15 && hour < 18) greet = "🌇 শুভ বিকাল";
+      else if (hour >= 18 && hour < 21) greet = "🌆 শুভ সন্ধ্যা";
 
-      // মেম্বারের লোগো / প্রোফাইল পিক অটো
-      const memberLogo = `https://graph.facebook.com/${newID}/picture?width=720&height=720&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662e`;
+      const tempDir = path.join(__dirname, '..', '..', 'temp');
+      await fs.ensureDir(tempDir);
+      const buffer = await makeCard({ gcImg: groupImage, userImg: userAvatar, adderImg: adderAvatar, userName, threadName, memberCount, adderName, greet, timeStr });
+      const tempPath = path.join(tempDir, `welcome_new_${Date.now()}.png`);
+      fs.writeFileSync(tempPath, buffer);
 
-      const msg =
-`╔══❀═══◄░❀ ░►═══❀══╗
-✨ আসসালামু আলাইকুম ✨
-╚══❀═══◄░❀ ░►═══❀══╝
-╔═══════════════════╗
-͢⎯⃝◤꙰⃟🍒 ${groupName} ꙰⃟🦋⎯͢⎯
-╚═══════════════════╝
-☆✼★━━━━━━━━━━━━★✼☆
-✹◢█𖣐◣ 💖◢𖣐█◣✹
-✹ █ 𝗪𝗘𝗟𝗖𝗢𝗠𝗘 █ ✹
-✹◥█𖣐█💛█𖣐█◤✹
-✹◥█𖣐💚𖣐█◤✹
-✹◥🖤🖤◤✹
-✹🔻✹
-☆✼★━━━━━━━━━━━━★✼☆
-${newName}
-আপনাকে গ্রুপের পক্ষ থেকে জানাই ৷৷ 💐 আন্তরিক স্বাগতম 💐 ।।
-🌿 『 𝐀𝐃𝐃𝐄𝐃 𝐁𝐘 』 ➤ ${adderName}
-👥 『 𝐌𝐄𝐌𝐁𝐄𝐑 𝐍𝐎 』 ➤「 ${memberCount} 」
-🕒 『 𝐓𝐈𝐌𝐄 』 ➤ ${timeStr}
-☆✼★━━━━━━━━━━━━★✼☆
-╔══❀═══◄░❀ ░►═══❀══╗
-🌹 একটি গাছে দুইটি গোলাপ 🌹
-🌹 একটি গোলাপ লাল,🌹
-━━━━━━━━━━━━━━━━━━━
-͢⎯⃝◤꙰⃟🍒 ${groupName} ꙰⃟🦋⎯͢⎯
-━━━━━━━━━━━━━━━━━━━
-গ্রুপে আপনার ভালোবাসা থাকুক চিরকাল 💞
-╚══❀═══◄░❀ ░►═══❀══╝
-🦋★😘★🦋
-✧🌺✧🌺✧🌺
-✨ 『 𝐄𝐍𝐉𝐎𝐘 𝐘𝐎𝐔𝐑 𝐒𝐓𝐀𝐘 』 ✨
-🌸 『 𝐒𝐓𝐀𝐘 𝐀𝐂𝐓𝐈𝐕𝐄 』 🌸
-━━━━━━━━━━━━━━━━━━━`;
+      await message.reply({
+        body:
+`╔═══════ ❀ ═══════╗
+${greet} ✨
+╚═══════ ❀ ═══════╝
 
-      // ছবি ডাউনলোড করে পাঠানো
-      const attachments = [];
-      try {
-        // ১. মেম্বারের লোগো
-        const memberPath = path.join(__dirname, `cache_member_${newID}.jpg`);
-        const memberRes = await axios.get(memberLogo, { responseType: "arraybuffer" });
-        fs.writeFileSync(memberPath, Buffer.from(memberRes.data));
-        attachments.push(fs.createReadStream(memberPath));
+💖 ${userName} 💖
+আমাদের পরিবারে তোমাকে স্বাগতম 🫶
 
-        // ২. গ্রুপের লোগো - যদি থাকে
-        if (groupLogo) {
-          const groupPath = path.join(__dirname, `cache_group_${threadID}.jpg`);
-          const groupRes = await axios.get(groupLogo, { responseType: "arraybuffer" });
-          fs.writeFileSync(groupPath, Buffer.from(groupRes.data));
-          attachments.push(fs.createReadStream(groupPath));
-        }
+┏━━━━━━━━━━━━━┓
+🏡 গ্রুপ : ${threadName}
+👑 এড করেছে : ${adderName}
+👥 মেম্বার : ${memberCount} তম
+🕒 টাইম : ${timeStr}
+┗━━━━━━━━━━━━━┛
 
-        await api.sendMessage({
-          body: msg,
-          attachment: attachments,
-          mentions: [
-            { tag: newName, id: newID },
-            { tag: adderName, id: adderID }
-          ]
-        }, threadID);
+🌹 ভালোবাসা থাকুক চিরকাল 💞
+✨ সবাই ওয়েলকাম জানাও ✨
 
-        // ক্যাশ ডিলিট
-        try { fs.unlinkSync(memberPath); } catch {}
-        try { if (groupLogo) fs.unlinkSync(path.join(__dirname, `cache_group_${threadID}.jpg`)); } catch {}
+— Stay Active, Stay Happy 🌸`,
+        attachment: fs.createReadStream(tempPath)
+      });
 
-      } catch {
-        // ছবি না আসলে শুধু লেখা যাবে
-        await api.sendMessage({
-          body: msg,
-          mentions: [
-            { tag: newName, id: newID },
-            { tag: adderName, id: adderID }
-          ]
-        }, threadID);
-      }
+      setTimeout(() => { if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath); }, 10000);
+
+    } catch (e) {
+      console.error("[Welcome New Error]:", e);
+      const u = event.logMessageData.addedParticipants[0];
+      await message.send({ body: `🌸 Welcome ${u.fullName} 💖\nআমাদের গ্রুপে স্বাগতম!` });
     }
   }
 };
