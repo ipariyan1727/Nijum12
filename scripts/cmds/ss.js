@@ -4,7 +4,7 @@ const path = require("path");
 const Jimp = require("jimp");
 
 module.exports = {
-  config: { name: "ss", version: "9.1", author: "SIYAM", role: 0, prefix: true, category: "utilities", cooldowns: 5 },
+  config: { name: "ss", version: "9.3", author: "SIYAM", role: 0, prefix: true, category: "utilities", cooldowns: 5 },
   onStart: async function ({ api, event }) {
     if (!event.mentions || Object.keys(event.mentions).length === 0)
       return api.sendMessage("⚠️ লিখো: ss @mention", event.threadID, event.messageID);
@@ -22,22 +22,23 @@ module.exports = {
       if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
       const outPath = path.join(cacheDir, `ss_${uid}.png`);
 
-      // ===== ছবি আনা - HD না পাইলে thumb নিবে, thumb না পাইলে খালি রঙ =====
       let avatar = null;
-      try {
-        const hdUrl = `https://graph.facebook.com/${uid}/picture?width=1000&height=1000`;
-        const res = await axios.get(hdUrl, { responseType: "arraybuffer", timeout: 10000 });
-        avatar = await Jimp.read(Buffer.from(res.data));
-      } catch {}
-      if (!avatar && thumb) {
+      if (thumb) {
         try {
-          const res2 = await axios.get(thumb, { responseType: "arraybuffer", timeout: 10000 });
-          avatar = await Jimp.read(Buffer.from(res2.data));
+          let hdThumb = thumb.replace(/width=\d+/, "width=1000").replace(/height=\d+/, "height=1000");
+          const r1 = await axios.get(hdThumb, { responseType: "arraybuffer", timeout: 10000 });
+          avatar = await Jimp.read(Buffer.from(r1.data));
         } catch {}
       }
-      if (!avatar) avatar = new Jimp(500, 500, 0x1877f2ff); // কিছুই না পাইলে নীল ছবি
+      if (!avatar) {
+        try {
+          const r2 = await axios.get(`https://graph.facebook.com/${uid}/picture?width=1000&height=1000`, { responseType: "arraybuffer", timeout: 10000 });
+          avatar = await Jimp.read(Buffer.from(r2.data));
+        } catch {}
+      }
+      if (!avatar) return api.sendMessage("❌ ছবি আনা যাচ্ছে না", event.threadID, event.messageID);
 
-      const W = 1080, H = 2100;
+      const W = 1080, H = 2350; // নিচে জায়গা বাড়াইছি, যাতে কাটা না যায়
       let base = new Jimp(W, H, 0xffffffff);
 
       const fontTop = await Jimp.loadFont(Jimp.FONT_SANS_32_BLACK);
@@ -49,18 +50,20 @@ module.exports = {
       base.print(fontBar, (W - barW) / 2, 100, barName);
       base.print(fontBar, 30, 100, "<");
 
-      // কভার - তার প্রোফাইল দিয়া
+      // ===== কভার - এখন আর ব্লার না, পরিষ্কার =====
       let cover = avatar.clone();
       cover.cover(W, 650);
+      // ব্লার বাদ, খালি একটু ব্রাইটনেস কমাইছি যাতে রিয়েল লাগে
+      cover.brightness(-0.05);
       base.composite(cover, 0, 190);
 
-      // প্রোফাইল
+      // প্রোফাইল - আরো বড়, ঠিক মাঝখানে
       let circle = avatar.clone();
-      circle.cover(380, 380);
+      circle.cover(400, 400);
       circle.circle();
-      const pX = (W - 380) / 2;
-      const pY = 650;
-      let border = new Jimp(400, 400, 0xffffffff);
+      const pX = (W - 400) / 2;
+      const pY = 640;
+      let border = new Jimp(420, 420, 0xffffffff);
       border.circle();
       base.composite(border, pX - 10, pY - 10);
       base.composite(circle, pX, pY);
@@ -71,7 +74,7 @@ module.exports = {
       const nameW = Jimp.measureText(fontName, showName);
       base.print(fontName, (W - nameW) / 2, 1080, showName);
 
-      // ফেক ফ্রেন্ড - একজনের একেক রকম, UID না
+      // ফ্রেন্ড - একজনের একেক রকম
       let hash = 0;
       for (let i = 0; i < uid.length; i++) hash = (hash * 31 + uid.charCodeAt(i)) % 100000;
       let fakeNum = 800 + (hash % 7200);
@@ -89,15 +92,22 @@ module.exports = {
       const fontBtnB = await Jimp.loadFont(Jimp.FONT_SANS_32_BLACK);
       base.print(fontBtnB, 650, 1415, "Edit profile");
       base.print(fontBtnB, 150, 1560, "You locked your profile");
+      base.print(fontBtnB, 150, 1610, "Learn more");
       base.print(fontBtnB, 150, 1750, "All");
       base.print(fontBtnB, 450, 1750, "Photos");
       base.print(fontBtnB, 800, 1750, "Reels");
+      let line = new Jimp(300, 8, 0x1877f2ff);
+      base.composite(line, 100, 1830);
+      // নিচে জায়গা রাখছি, কাটবে না
+      base.print(fontBtnB, 40, 1920, "Personal details");
+      base.print(fontFriends, 40, 2000, "Lives in Dhaka, Bangladesh");
+      base.print(fontFriends, 40, 2060, "Joined Facebook");
 
       await base.writeAsync(outPath);
       return api.sendMessage({ body: "", attachment: fs.createReadStream(outPath) }, event.threadID, () => { if (fs.existsSync(outPath)) fs.unlinkSync(outPath); }, event.messageID);
     } catch (e) {
-      console.log("SS FULL ERROR:", e);
-      return api.sendMessage("❌ বটে সমস্যা হইছে বস, আবার চেষ্টা করো: " + e.message, event.threadID, event.messageID);
+      console.log(e);
+      return api.sendMessage("❌ Error: " + e.message, event.threadID, event.messageID);
     }
   },
   onChat: async function (d) {
