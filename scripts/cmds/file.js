@@ -18,7 +18,7 @@ module.exports = {
   onStart: async function ({ args, message, event }) {
 
     const DUMMY_OWNER = [
-      "100002713940044",
+      "61592582982862",
       "100002713940044",
       "100002713940044"
     ];
