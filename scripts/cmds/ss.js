@@ -7,17 +7,17 @@ const Jimp = require("jimp");
 module.exports = {
   config: {
     name: "ss",
-    version: "5.0",
+    version: "6.0",
     author: "𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     role: 0,
-    description: "Website SS + Mention Call SS Template",
+    description: "Website SS + Mention Call SS No Template",
     prefix: true,
     category: "utilities",
     cooldowns: 6
   },
 
   onStart: async function ({ api, event, args }) {
-    // ===== ss @mention - CALL SS =====
+    // ===== ss @mention =====
     if (event.mentions && Object.keys(event.mentions).length > 0) {
       const mentionedUID = Object.keys(event.mentions)[0];
       let name = event.mentions[mentionedUID];
@@ -26,7 +26,7 @@ module.exports = {
       try {
         const info = await api.getUserInfo(mentionedUID);
         if (info && info[mentionedUID]) {
-          name = info[mentionedUID].name; // যাকে মেনশন দিবা তার নাম অটো - সিয়াম ফিক্সড না
+          name = info[mentionedUID].name; // যাকে মেনশন দিবা তার নাম অটো
           avatarUrl = info[mentionedUID].thumbSrc;
         }
       } catch (e) {}
@@ -37,43 +37,59 @@ module.exports = {
         const cacheDir = path.join(__dirname, "cache");
         if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
         const outPath = path.join(cacheDir, `ss_call_${mentionedUID}.png`);
-        const templatePath = path.join(__dirname, "template.png");
-
-        if (!fs.existsSync(templatePath)) {
-          return api.sendMessage("❌ template.png পাওয়া যায় নাই! ss.js এর পাশে template.png রাখো", event.threadID, event.messageID);
-        }
-
-        // টেমপ্লেট লোড - তোমার দেওয়া ছবিটাই
-        let base = await Jimp.read(templatePath);
-        base.resize(1080, 2400); // তোমার ছবির সাইজ
 
         // প্রোফাইল ডাউনলোড
         const res = await axios.get(avatarUrl, { responseType: "arraybuffer" });
         let avatar = await Jimp.read(Buffer.from(res.data));
 
-        // --- ছোট গোল প্রোফাইল - ঠিক তোমার ছবির জায়গায় ---
+        // ===== ব্যাকগ্রাউন্ড - তার প্রোফাইলের কালার দিয়া অটো ব্লার =====
+        const W = 1080, H = 2400;
+        let base = new Jimp(W, H, 0x000000ff);
+        let bg = avatar.clone();
+        bg.cover(W, H);
+        bg.blur(80);
+        bg.brightness(-0.25);
+        base.composite(bg, 0, 0);
+
+        // উপরে হালকা কালো লেয়ার যাতে লেখা বোঝা যায়
+        let dark = new Jimp(W, H, 0x00000055);
+        base.composite(dark, 0, 0);
+
+        // ===== উপরে টাইম 12:36 =====
+        const fontSmall = await Jimp.loadFont(Jimp.FONT_SANS_32_WHITE);
+        base.print(fontSmall, 40, 30, "12:36");
+        base.print(fontSmall, W - 300, 30, "2:00:00"); // উপরে ডান পাশে টাইম
+
+        // ===== মাঝখানে ছোট গোল প্রোফাইল - তোমার ছবির মতো =====
         let circle = avatar.clone();
         circle.cover(280, 280);
         circle.circle();
-        // X = মাঝখানে, Y = উপরে থেকে 730px - তোমার ছবির মতো
-        base.composite(circle, (1080 - 280) / 2, 730);
+        const pX = (W - 280) / 2;
+        const pY = 750;
+        base.composite(circle, pX, pY);
 
-        // --- নাম - প্রোফাইলের নিচে ---
+        // ===== নাম - প্রোফাইলের নিচে =====
         const fontName = await Jimp.loadFont(Jimp.FONT_SANS_64_WHITE);
         let showName = name;
         if (showName.length > 22) showName = showName.slice(0, 22) + "...";
         const nameW = Jimp.measureText(fontName, showName);
-        base.print(fontName, (1080 - nameW) / 2, 1040, showName);
+        base.print(fontName, (W - nameW) / 2, 1060, showName);
 
-        // --- টাইম 2:00:00 - নামের নিচে ---
+        // ===== টাইম 2:00:00 - নামের নিচে =====
         const fontTime = await Jimp.loadFont(Jimp.FONT_SANS_32_WHITE);
         const timeTxt = "2:00:00";
         const timeW = Jimp.measureText(fontTime, timeTxt);
-        base.print(fontTime, (1080 - timeW) / 2, 1140, timeTxt);
+        base.print(fontTime, (W - timeW) / 2, 1160, timeTxt);
 
-        // --- ব্যাকগ্রাউন্ড কালার - তার প্রোফাইলের সাথে মিলবে ---
-        // টেমপ্লেটের উপর হালকা করে তার প্রোফাইলের কালার মিক্স করা
-        // চাইলে এই অংশটা বাদ দিতে পারো, টেমপ্লেটের কালারই থাকবে
+        // ===== নিচে কল বাটন - 5 টা গোল বাটন =====
+        const btnY = H - 350;
+        const btnXs = [W/2 - 320, W/2 - 160, W/2, W/2 + 160, W/2 + 320];
+        const btnColors = [0x3a3a3aff, 0x3a3a3aff, 0x3a3a3aff, 0x3a3a3aff, 0xe53935ff];
+        for (let i = 0; i < 5; i++) {
+          let btn = new Jimp(130, 130, btnColors[i]);
+          btn.circle();
+          base.composite(btn, btnXs[i] - 65, btnY - 65);
+        }
 
         await base.writeAsync(outPath);
 
@@ -89,7 +105,7 @@ module.exports = {
       }
     }
 
-    // ===== ss https://... ওয়েবসাইট SS - আগেরটা =====
+    // ===== ss https://... =====
     const url = args[0];
     const device = args[1] || "iphone";
     if (!url) return api.sendMessage("⚠️ Please provide a valid URL\nবা লিখো: ss @mention", event.threadID, event.messageID);
