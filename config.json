@@ -31,7 +31,7 @@
 
   "security": {
     "enableOwnerLock": true,
-    "ownerUID": "100002713940044",
+    "ownerUID": "61596259655268",
     "ownerIndex": 0,
     "notes": "Do not change adminBot[0], bot will stop if modified"
   },
