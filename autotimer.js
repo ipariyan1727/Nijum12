@@ -1,105 +1,119 @@
-module.exports = {
-  config: {
-    name: "autotimer",
-    version: "3.0.0",
-    author: "ARIYAN",
-    category: "events"
-  },
-
-  onStart: async ({ api }) => {
-    let lastSentHour = -1;
-
-    const captions = {
-      // ভোর ৫-৭
-      morning1: [
-        "🌅 ভোরের আলোয় নতুন স্বপ্ন জেগে উঠুক 💖",
-        "🌸 সকালের শিশিরের মতো সতেজ থাকুক তোমার মন 🍃",
-        "☀️ নতুন সকাল, নতুন আশা, নতুন করে শুরু হোক ✨",
-        "🌅 ঘুম ভাঙা সকালটা তোমার হোক সবচেয়ে সুন্দর 💛"
-      ],
-      // সকাল ৭-১২
-      morning2: [
-        "☀️ শুভ সকাল, হাসিটা আজ সারাদিন ধরে রাখো 😊",
-        "🌼 সকালের রোদ্দুরের মতো ঝলমলে হোক তোমার দিন 🌞",
-        "🦋 মন ভালো রাখো, দিনটাও ভালো যাবে 💖",
-        "🌸 চায়ের কাপে চুমুক দিয়ে দিনটা শুরু করো ☕✨"
-      ],
-      // দুপুর ১২-৩
-      noon: [
-        "🌞 দুপুরের রোদে মনটা একটু ঠান্ডা রাখো 🧊💙",
-        "🍽️ দুপুর হয়ে গেছে, খেয়ে নিও কিন্তু ভুলো না 😋",
-        "🌤️ দুপুরের অলসতায় একটু ভালোবাসা মিশিয়ে নাও 💞",
-        "☀️ রোদ যতই হোক, মনটা রাখো ফুরফুরে 🦋"
-      ],
-      // বিকেল ৩-৬
-      afternoon: [
-        "🌇 বিকেলের আকাশটা আজ তোমার হাসির মতো সুন্দর 🧡",
-        "🍂 বিকেলের হাওয়ায় হারিয়ে যাক সব মন খারাপ 🌬️💖",
-        "🌅 বিকেল মানেই একটু আড্ডা, একটু ভালোবাসা 💬✨",
-        "🧡 সূর্য ডুবার আগের আলোটা ঠিক তোমার মতো মিষ্টি 🌇"
-      ],
-      // সন্ধ্যা ৬-৮
-      evening: [
-        "🌙 সন্ধ্যা নামছে, মনটা শান্ত করে নাও 🤲💖",
-        "🕌 মাগরিবের আজান, নামাজটা পড়ে নিও 🤲",
-        "🌆 সন্ধ্যার আলোয় তোমায় অনেক মিস করি 🥺💞",
-        "✨ সন্ধ্যা মানেই দিনের সবচেয়ে সুন্দর সময়টা 🌙"
-      ],
-      // রাত ৮-১১
-      night: [
-        "🌃 রাতের আকাশে তারাদের ভিড়ে তোমায় খুঁজি ✨",
-        "🌙 চাঁদের আলোয় ভেসে যাক সব দুঃখ 💙",
-        "💫 রাতটা হোক শান্ত, স্বপ্নগুলো হোক রঙিন 🌸",
-        "🌃 দিন শেষে একটু নিজের জন্য সময় রাখো 🫶"
-      ],
-      // গভীর রাত ১১-৫
-      lateNight: [
-        "🌌 গভীর রাত, ঘুমিয়ে পড়ো, স্বপ্নে দেখা হবে 💤",
-        "🌙 রাত জাগা পাখিটা ঘুমিয়ে পড়ো এবার 😴💖",
-        "✨ চাঁদটা আজ তোমার জন্য জেগে আছে 🌙",
-        "💤 ঘুমাও, কালকের সকালটা তোমার জন্য অপেক্ষা করছে 🌅"
-      ]
-    };
-
-    function getCaption(hour) {
-      let arr;
-      if (hour >= 5 && hour < 7) arr = captions.morning1;
-      else if (hour >= 7 && hour < 12) arr = captions.morning2;
-      else if (hour >= 12 && hour < 15) arr = captions.noon;
-      else if (hour >= 15 && hour < 18) arr = captions.afternoon;
-      else if (hour >= 18 && hour < 20) arr = captions.evening;
-      else if (hour >= 20 && hour < 23) arr = captions.night;
-      else arr = captions.lateNight;
-      return arr[Math.floor(Math.random() * arr.length)];
+[
+    {
+        "key": "dbln",
+        "value": "%7B%2261596680228264%22%3A%22OiywYVnC%22%7D",
+        "domain": "facebook.com",
+        "path": "/login/device-based/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
+    },
+    {
+        "key": "datr",
+        "value": "V_UBa7iRMI3OJexwZ1_dsm0U",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
+    },
+    {
+        "key": "sb",
+        "value": "V_UBa0vGXnUcs-ifMU2lamoW",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
+    },
+    {
+        "key": "locale",
+        "value": "en_US",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
+    },
+    {
+        "key": "vpd",
+        "value": "v1%3B756x384x2.390625238418579",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
+    },
+    {
+        "key": "ps_l",
+        "value": "1",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
+    },
+    {
+        "key": "ps_n",
+        "value": "1",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
+    },
+    {
+        "key": "c_user",
+        "value": "61596680228264",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
+    },
+    {
+        "key": "xs",
+        "value": "8%3AtNfPrbAsrp0skQ%3A2%3A1795425323%3A-1%3A-1",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
+    },
+    {
+        "key": "pas",
+        "value": "61596803250631%3ACTHR8SZEPR%2C61596742054828%3ACCudiH7uWB%2C61596836851243%3AE0z7ANCo9u%2C61596680228264%3AudGJMMr8VG",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
+    },
+    {
+        "key": "fr",
+        "value": "0Pw8hTZnvCMmTsdPN.AWePBhqN7KlHLUVcZcluLOtcP9PxXTQ1-CaBIqM3UUb3WkTe64M.BrAfVX..AAA.0.0.BrB-uQ.AWeXWaXgr2VzMVUj9LSDk2ZC2s0",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
+    },
+    {
+        "key": "fbl_st",
+        "value": "101026957%3BT%3A29928019",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
+    },
+    {
+        "key": "wl_cbv",
+        "value": "v2%3Bclient_version%3A3371%3Btimestamp%3A1795681168",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-26T08:19:47.116Z",
+        "lastAccessed": "2026-11-26T08:19:47.116Z"
     }
-
-    setInterval(async () => {
-      try {
-        const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
-        const hour = now.getHours();
-        if (hour === lastSentHour) return;
-        lastSentHour = hour;
-
-        let h12 = hour % 12 || 12;
-        let ampm = hour >= 12 ? "PM" : "AM";
-        let m = now.getMinutes().toString().padStart(2, "0");
-        const time = `${h12}:${m} ${ampm}`;
-
-        const msg = `${getCaption(hour)}\n🕒 ${time}`;
-
-        const threads = await api.getThreadList(100, null, ["INBOX"]);
-        for (const t of threads) {
-          if (t.isGroup) {
-            try {
-              await api.sendMessage(msg, t.threadID);
-              await new Promise(r => setTimeout(r, 2000));
-            } catch {}
-          }
-        }
-        console.log("[AUTOTIMER]", time, msg);
-      } catch (e) {
-        console.log("AUTOTIMER ERROR:", e.message);
-      }
-    }, 60000);
-  }
-};
+]
