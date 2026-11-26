@@ -1,11 +1,11 @@
+const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
-const { EdgeTTS } = require("edge-tts");
 
 module.exports = {
   config: {
     name: "bv",
-    version: "3.0 - HUMAN VOICE",
+    version: "4.0 - FIXED",
     author: "ARIYAN",
     countDown: 5,
     role: 0,
@@ -15,30 +15,28 @@ module.exports = {
     const text = args.join(" ");
     if (!text) return api.sendMessage("বস এইভাবে দাও 🥺\n\nbv আমি তোমাকে ভালোবাসি জান", event.threadID);
 
-    const msg = await api.sendMessage(`🎙️ মানুষের মতো ভয়েস বানাচ্ছি...\n"${text}"`, event.threadID);
+    const filePath = path.join(__dirname, "cache", `bv_${Date.now()}.mp3`);
+    await fs.ensureDir(path.join(__dirname, "cache"));
 
+    // চেষ্টা ১: মানুষের মতো ভয়েস - StreamElements (ফ্রি, ইনস্টল লাগে না)
     try {
-      const filePath = path.join(__dirname, "cache", `bv_${Date.now()}.mp3`);
-      await fs.ensureDir(path.join(__dirname, "cache"));
+      const url1 = `https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=${encodeURIComponent(text)}`;
+      const res1 = await axios.get(url1, { responseType: "arraybuffer", timeout: 15000 });
+      if (res1.data && res1.data.length > 1000) {
+        await fs.writeFile(filePath, Buffer.from(res1.data));
+        return api.sendMessage({ body: `🎙️ ${text} ❤️`, attachment: fs.createReadStream(filePath) }, event.threadID, () => fs.unlinkSync(filePath));
+      }
+    } catch(e) { console.log("1 fail", e.message); }
 
-      // বাংলাদেশি মেয়ের আসল ভয়েস - Nabanita
-      const tts = new EdgeTTS({
-        voice: "bn-BD-NabanitaNeural",
-        rate: "-5%",   // একটু আস্তে, মিষ্টি লাগবে
-        pitch: "+5Hz"  // মেয়েদের মতো মিষ্টি গলা
-      });
-
-      await tts.synthesize(text, filePath);
-
-      api.unsendMessage(msg.messageID);
-      return api.sendMessage({
-        body: `🎙️ ${text} ❤️`,
-        attachment: fs.createReadStream(filePath)
-      }, event.threadID, () => fs.unlinkSync(filePath));
-
+    // চেষ্টা ২: Google বাংলা ভয়েস - এইটা ১০০% দিবে
+    try {
+      const url2 = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=bn&client=tw-ob`;
+      const res2 = await axios.get(url2, { responseType: "arraybuffer", headers: { "User-Agent": "Mozilla/5.0" } });
+      await fs.writeFile(filePath, Buffer.from(res2.data));
+      return api.sendMessage({ body: `🎙️ ${text} ❤️`, attachment: fs.createReadStream(filePath) }, event.threadID, () => fs.unlinkSync(filePath));
     } catch(e) {
       console.log(e);
-      return api.sendMessage("❌ বস নেট স্লো, আবার দাও", event.threadID);
+      return api.sendMessage("❌ বস নেট সমস্যা, আবার দাও\n" + e.message, event.threadID);
     }
   }
 };
