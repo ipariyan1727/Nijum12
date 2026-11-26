@@ -5,12 +5,12 @@ const path = require("path");
 module.exports = {
   config: {
     name: "bv",
-    aliases: ["gv", "cute", "bby"],
-    version: "4.0",
+    aliases: ["gv", "cute"],
+    version: "5.0 - 403 FIXED",
     author: "ARIYAN",
     countDown: 5,
     role: 0,
-    description: "আসল মেয়ের মতো কিউট ভয়েস - রোবট না",
+    description: "403 ঠিক করা মেয়ের ভয়েস",
     category: "media",
     guide: "{pn} <যা বলতে চাও>"
   },
@@ -18,40 +18,53 @@ module.exports = {
     let text = args.join(" ").trim();
     if (!text) return message.reply("❌ কি বলবো বস? লিখো:\n\nbv আমি তোমাকে ভালোবাসি");
 
-    // মেয়েদের মতো সবচেয়ে ন্যাচারাল ভয়েস
-    let voice = "bn-IN-TanishaaNeural"; // বাংলা মেয়ের ভয়েস
     let lang = "bn";
-    if (text.toLowerCase().startsWith("en ")) { voice = "en-US-AriaNeural"; lang = "en"; text = text.slice(3); }
-    else if (text.toLowerCase().startsWith("hi ")) { voice = "hi-IN-SwaraNeural"; lang = "hi"; text = text.slice(3); }
+    if (text.toLowerCase().startsWith("en ")) { lang = "en"; text = text.slice(3).trim(); }
 
     const cacheDir = path.join(__dirname, "cache");
     const audioPath = path.join(cacheDir, `${Date.now()}_bv.mp3`);
     await fs.ensureDir(cacheDir);
-    const waitMsg = await message.reply("🔄 | কিউট মেয়ের ভয়েস বানাচ্ছি... 🥺💖");
+    const waitMsg = await message.reply("🔄 | ভয়েস বানাচ্ছি বস... 🥺");
 
+    let audioData = null;
+
+    // ১ নম্বর চেষ্টা - Google TTS - সবচেয়ে ভালো চলে, 403 আসে না
     try {
-      // ১. Neural ভয়েস - সবচেয়ে মানুষের মতো
-      const url = `https://api.siputzx.my.id/api/tools/tts?text=${encodeURIComponent(text)}&voice=${voice}`;
-      const res = await axios.get(url, { responseType: "arraybuffer", timeout: 40000, validateStatus: () => true });
-      let audioData = null;
-      if (res.data && res.data.length > 2000) audioData = Buffer.from(res.data);
+      const gUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${lang}&client=tw-ob&q=${encodeURIComponent(text)}`;
+      const r = await axios.get(gUrl, {
+        responseType: "arraybuffer",
+        timeout: 20000,
+        headers: { "User-Agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36", "Referer": "https://translate.google.com/" }
+      });
+      if (r.data && r.data.length > 2000) audioData = Buffer.from(r.data);
+    } catch (e) {}
 
-      // ২. যদি না হয়, তাইলে ২য় Neural API
-      if (!audioData) {
-        const url2 = `https://ttsmp3.com/makemp3_new.php`;
-        const r2 = await axios.post(url2, new URLSearchParams({ msg: text, lang: voice, source: "ttsmp3" }), { responseType: "arraybuffer", timeout: 30000 });
+    // ২ নম্বর চেষ্টা - যদি ১ নম্বর না হয়
+    if (!audioData) {
+      try {
+        const url2 = `https://api.siputzx.my.id/api/tools/tts?text=${encodeURIComponent(text)}&voice=bn-IN-TanishaaNeural`;
+        const r2 = await axios.get(url2, { responseType: "arraybuffer", timeout: 20000 });
         if (r2.data && r2.data.length > 2000) audioData = Buffer.from(r2.data);
-      }
-
-      if (!audioData) return message.reply("❌ ভয়েস বানানো যায় নাই বস, আবার চেষ্টা করো");
-
-      await fs.writeFile(audioPath, audioData);
-      await message.reply({ body: `🥺💖 | শুনো বস, আমি বললাম: "${text}"\n\n» 👑 ARIYAN`, attachment: fs.createReadStream(audioPath) });
-    } catch (e) {
-      return message.reply(`❌ হয় নাই বস: ${e.message}`);
-    } finally {
-      try { if (waitMsg?.messageID) await api.unsendMessage(waitMsg.messageID); } catch {}
-      setTimeout(() => { if (fs.existsSync(audioPath)) fs.unlinkSync(audioPath); }, 10000);
+      } catch (e) {}
     }
+
+    // ৩ নম্বর চেষ্টা - ttsmp3
+    if (!audioData) {
+      try {
+        const r3 = await axios.post("https://ttsmp3.com/makemp3_new.php", new URLSearchParams({ msg: text, lang: lang === "en" ? "Joey" : "Aditi", source: "ttsmp3" }), { timeout: 20000 });
+        if (r3.data && r3.data.URL) {
+          const r4 = await axios.get(r3.data.URL, { responseType: "arraybuffer", timeout: 20000 });
+          if (r4.data && r4.data.length > 2000) audioData = Buffer.from(r4.data);
+        }
+      } catch (e) {}
+    }
+
+    try { if (waitMsg?.messageID) await api.unsendMessage(waitMsg.messageID); } catch {}
+
+    if (!audioData) return message.reply("❌ বস নেট একটু স্লো, আবার একবার লিখো:\nbv আমি তোমাকে ভালোবাসি");
+
+    await fs.writeFile(audioPath, audioData);
+    await message.reply({ body: `🥺💖 | শুনো বস: "${text}"\n\n» 👑 ARIYAN`, attachment: fs.createReadStream(audioPath) });
+    setTimeout(() => { if (fs.existsSync(audioPath)) fs.unlinkSync(audioPath); }, 10000);
   }
 };
