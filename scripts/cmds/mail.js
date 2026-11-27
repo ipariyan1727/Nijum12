@@ -1,70 +1,63 @@
 const axios = require("axios");
 
+async function getOTP(userID, message) {
+  const data = global.fuwaMail?.[userID];
+  if (!data) return message.reply("আগে মেইল নাও: /mail");
+  try {
+    const res = await axios.get(`https://api.guerrillamail.com/ajax.php?f=get_email_list&offset=0&seq=0&sid_token=${data.sid_token}`);
+    const list = res.data.list || [];
+    if (list.length === 0) return message.reply("OTP আসে নাই, আবার লিখো: otp");
+    const last = list[0];
+    const mailRes = await axios.get(`https://api.guerrillamail.com/ajax.php?f=fetch_email&email_id=${last.mail_id}&sid_token=${data.sid_token}`);
+    let text = (mailRes.data.mail_body || "").replace(/<[^>]*>/g, " ");
+    let otp = text.match(/\b\d{4,8}\b/);
+    if (otp) return message.reply(otp[0]); // শুধু OTP
+    return message.reply("OTP পাই নাই");
+  } catch (e) {
+    return message.reply("সমস্যা হইছে");
+  }
+}
+
 module.exports = {
   config: {
     name: "mail",
-    aliases: ["tempmail", "email"],
-    version: "1.0",
+    aliases: ["tempmail", "email", "otp"],
+    version: "5.0",
     author: "MahMUD",
-    countDown: 5,
+    countDown: 3,
     role: 0,
-    description: "Free Temp Mail + OTP - No Token",
+    description: "Sudhu Mail Dibe",
     category: "tools",
-    guide: "/mail\n/mail otp\n/mail new"
+    guide: "/mail\notp"
   },
 
   onStart: async function ({ event, args, message }) {
-    if (!global.tempMail) global.tempMail = {};
+    if (!global.fuwaMail) global.fuwaMail = {};
     const userID = event.senderID;
-
+    if (event.body?.toLowerCase().includes("otp") || args[0] === "otp") {
+      return getOTP(userID, message);
+    }
     try {
-      // নতুন মেইল বানানো
-      if (args[0] === "new" || !global.tempMail[userID]) {
-        const res = await axios.get("https://api.guerrillamail.com/ajax.php?f=get_email_address&lang=en");
-        const email = res.data.email_addr;
-        const sid_token = res.data.sid_token;
-
-        global.tempMail[userID] = { email, sid_token };
-
-        return message.reply(
-          `📧 নতুন ফ্রি মেইল পেয়ে গেছো বস!\n\n✉️ মেইল: ${email}\n\nFacebook এ এই মেইলটা দাও,\nতারপর OTP দেখতে লিখো: /mail otp`
-        );
-      }
-
-      // OTP দেখা
-      if (args[0] === "otp") {
-        const data = global.tempMail[userID];
-        if (!data) return message.reply("আগে মেইল নাও: /mail");
-
-        const res = await axios.get(`https://api.guerrillamail.com/ajax.php?f=get_email_list&offset=0&seq=0&sid_token=${data.sid_token}`);
-        const list = res.data.list || [];
-
-        if (list.length === 0) {
-          return message.reply("এখনো OTP আসে নাই বস, ১০ সেকেন্ড পরে আবার লিখো: /mail otp");
-        }
-
-        // লাস্ট মেইলটা নেওয়া
-        const last = list[0];
-        const mailRes = await axios.get(`https://api.guerrillamail.com/ajax.php?f=fetch_email&email_id=${last.mail_id}&sid_token=${data.sid_token}`);
-        let body = mailRes.data.mail_body || "";
-        let text = body.replace(/<[^>]*>/g, " ");
-
-        let otp = text.match(/\b\d{4,8}\b/);
-        if (otp) {
-          return message.reply(`Facebook OTP ${otp[0]}\n\nমেইল: ${data.email}`);
-        } else {
-          return message.reply(`মেইল আসছে বস, কিন্তু OTP খুঁজে পাই নাই।\n\nমেইলটা দেখো:\n${text.slice(0, 500)}`);
-        }
-      }
-
-      // আগের মেইল দেখানো
-      const data = global.tempMail[userID];
-      return message.reply(
-        `তোমার মেইল: ${data.email}\n\nনতুন মেইল লাগলে: /mail new\nOTP দেখতে: /mail otp`
-      );
-
+      const init = await axios.get("https://api.guerrillamail.com/ajax.php?f=get_email_address&lang=en");
+      const sid_token = init.data.sid_token;
+      const names = ["siro", "ariyan", "haha", "fuwamofu", "megh", "toxic", "boss", "king", "love", "yt"];
+      const randomName = names[Math.floor(Math.random() * names.length)];
+      const randomWord = Math.random().toString(36).substring(2, 6);
+      const email_user = randomName + randomWord;
+      const setRes = await axios.get(`https://api.guerrillamail.com/ajax.php?f=set_email_user&email_user=${email_user}&sid_token=${sid_token}&lang=en&domain=fuwamofu.com`);
+      let email = setRes.data.email_addr || `${email_user}@fuwamofu.com`;
+      if (!email.includes("fuwamofu.com")) email = `${email_user}@fuwamofu.com`;
+      global.fuwaMail[userID] = { email, sid_token };
+      return message.reply(email); // শুধু মেইল, আর কিছু না
     } catch (e) {
-      return message.reply(`সমস্যা হইছে বস: ${e.message}\nআবার লিখো: /mail new`);
+      return message.reply("সমস্যা হইছে");
+    }
+  },
+
+  onChat: async function ({ event, message }) {
+    if (!global.fuwaMail) global.fuwaMail = {};
+    if (event.body?.toLowerCase().trim() === "otp") {
+      return getOTP(event.senderID, message);
     }
   }
 };
