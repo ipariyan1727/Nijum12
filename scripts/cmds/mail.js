@@ -1,32 +1,55 @@
 const axios = require("axios");
 
 async function getOTP(userID, message) {
-  const data = global.fuwaMail?.[userID];
-  if (!data) return message.reply("আগে মেইল নাও");
+  const data = global.ariyanMail?.[userID];
+  if (!data) return message.reply("❌ আগে মেইল নাও বস! লিখো: mail\n\n» 👑 ARIYAN");
   try {
-    // GuerrillaMail OTP
     if (data.type === "guerrilla") {
-      const res = await axios.get(`https://api.guerrillamail.com/ajax.php?f=get_email_list&offset=0&seq=0&sid_token=${data.sid_token}`);
+      const res = await axios.get(`https://api.guerrillamail.com/ajax.php?f=get_email_list&offset=0&seq=0&sid_token=${data.sid_token}`, { timeout: 10000 });
       const list = res.data.list || [];
-      if (list.length === 0) return message.reply("OTP আসে নাই");
+      if (list.length === 0) return message.reply("📩 OTP এখনো আসে নাই, একটু পর আবার লিখো: otp\n\n» 👑 ARIYAN");
       const last = list[0];
-      const mailRes = await axios.get(`https://api.guerrillamail.com/ajax.php?f=fetch_email&email_id=${last.mail_id}&sid_token=${data.sid_token}`);
-      let text = (mailRes.data.mail_body || "").replace(/<[^>]*>/g, " ");
+      const mailRes = await axios.get(`https://api.guerrillamail.com/ajax.php?f=fetch_email&email_id=${last.mail_id}&sid_token=${data.sid_token}`, { timeout: 10000 });
+      let text = (mailRes.data.mail_body || mailRes.data.mail_excerpt || "").replace(/<[^>]*>/g, " ");
       let otp = text.match(/\b\d{4,8}\b/);
-      if (otp) return message.reply(otp[0]);
-      return message.reply("OTP পাই নাই");
+      if (otp) return message.reply(`✅ তোমার OTP: ${otp[0]}\n\n» 👑 ARIYAN`);
+      return message.reply("❌ OTP পাই নাই\n\n» 👑 ARIYAN");
     }
-    // 1secmail OTP
-    const res = await axios.get(`https://www.1secmail.com/api/v1/?action=getMessages&login=${data.login}&domain=${data.domain}`);
-    if (!res.data || res.data.length === 0) return message.reply("OTP আসে নাই");
+    const res = await axios.get(`https://www.1secmail.com/api/v1/?action=getMessages&login=${data.login}&domain=${data.domain}`, { timeout: 10000 });
+    if (!res.data || res.data.length === 0) return message.reply("📩 OTP এখনো আসে নাই, একটু পর আবার লিখো: otp\n\n» 👑 ARIYAN");
     const msg = res.data[0];
-    const full = await axios.get(`https://www.1secmail.com/api/v1/?action=readMessage&login=${data.login}&domain=${data.domain}&id=${msg.id}`);
+    const full = await axios.get(`https://www.1secmail.com/api/v1/?action=readMessage&login=${data.login}&domain=${data.domain}&id=${msg.id}`, { timeout: 10000 });
     let text = (full.data.textBody || full.data.body || JSON.stringify(full.data)).replace(/<[^>]*>/g, " ");
     let otp = text.match(/\b\d{4,8}\b/);
-    if (otp) return message.reply(otp[0]);
-    return message.reply("OTP পাই নাই");
+    if (otp) return message.reply(`✅ তোমার OTP: ${otp[0]}\n\n» 👑 ARIYAN`);
+    return message.reply("❌ OTP পাই নাই\n\n» 👑 ARIYAN");
   } catch (e) {
-    return message.reply("OTP আসে নাই");
+    return message.reply("❌ OTP আসে নাই, আবার লিখো: otp\n\n» 👑 ARIYAN");
+  }
+}
+
+async function giveMail(userID, message) {
+  if (!global.ariyanMail) global.ariyanMail = {};
+  // 1. GuerrillaMail
+  try {
+    const res = await axios.get("https://api.guerrillamail.com/ajax.php?f=get_email_address&lang=en", { timeout: 8000 });
+    const email = res.data.email_addr;
+    if (email) {
+      global.ariyanMail[userID] = { email, sid_token: res.data.sid_token, type: "guerrilla" };
+      return message.reply(`📧 তোমার মেইল:\n${email}\n\nOTP আসলে লিখো: otp\n\n» 👑 ARIYAN`);
+    }
+  } catch (e) {}
+  // 2. 1secmail
+  try {
+    const names = ["ariyan", "siro", "boss", "king", "megh", "toxic", "love", "haha", "fuwamofu", "yt"];
+    const login = names[Math.floor(Math.random() * names.length)] + Math.random().toString(36).substring(2, 6);
+    const domains = ["1secmail.com", "1secmail.org", "1secmail.net"];
+    const domain = domains[Math.floor(Math.random() * domains.length)];
+    const email = `${login}@${domain}`;
+    global.ariyanMail[userID] = { email, login, domain, type: "1secmail" };
+    return message.reply(`📧 তোমার মেইল:\n${email}\n\nOTP আসলে লিখো: otp\n\n» 👑 ARIYAN`);
+  } catch (e) {
+    return message.reply("❌ আবার চেষ্টা করো: mail\n\n» 👑 ARIYAN");
   }
 }
 
@@ -34,50 +57,30 @@ module.exports = {
   config: {
     name: "mail",
     aliases: ["tempmail", "email", "otp"],
-    version: "6.0",
-    author: "MahMUD",
-    countDown: 3,
-    role: 0,
-    description: "Sudhu Mail Dibe - Fixed",
+    version: "7.0",
+    author: "ARIYAN",
+    countDown: 2,
+    role: 0, // 0 মানে যে কেউ চালাইতে পারবে, এডমিন লাগবে না
+    description: "ARIYAN BOT - যে কেউ মেইল নিতে পারবে",
     category: "tools",
-    guide: "/mail\notp"
+    guide: "mail - মেইল নিবা\notp - OTP দেখবা"
   },
 
   onStart: async function ({ event, args, message }) {
-    if (!global.fuwaMail) global.fuwaMail = {};
     const userID = event.senderID;
-    if (event.body?.toLowerCase().includes("otp") || args[0] === "otp") {
-      return getOTP(userID, message);
-    }
-
-    // 1. চেষ্টা: GuerrillaMail - সবচেয়ে ভালো
-    try {
-      const res = await axios.get("https://api.guerrillamail.com/ajax.php?f=get_email_address&lang=en", { timeout: 8000 });
-      const email = res.data.email_addr;
-      if (email) {
-        global.fuwaMail[userID] = { email, sid_token: res.data.sid_token, type: "guerrilla" };
-        return message.reply(email); // শুধু মেইল
-      }
-    } catch (e) {}
-
-    // 2. চেষ্টা: 1secmail - যদি Guerrilla না চলে
-    try {
-      const names = ["siro", "ariyan", "haha", "fuwamofu", "megh", "toxic", "boss", "king", "love", "yt"];
-      const randomName = names[Math.floor(Math.random() * names.length)];
-      const randomWord = Math.random().toString(36).substring(2, 6);
-      const login = randomName + randomWord; // sirohaha এর মতো
-      const domain = "1secmail.com";
-      const email = `${login}@${domain}`;
-      global.fuwaMail[userID] = { email, login, domain, type: "1secmail" };
-      return message.reply(email); // শুধু মেইল
-    } catch (e) {
-      return message.reply("আবার চেষ্টা করো");
-    }
+    if (event.body?.toLowerCase().includes("otp") || args[0] === "otp") return getOTP(userID, message);
+    return giveMail(userID, message);
   },
 
   onChat: async function ({ event, message }) {
-    if (!global.fuwaMail) global.fuwaMail = {};
-    if (event.body?.toLowerCase().trim() === "otp") {
+    if (!global.ariyanMail) global.ariyanMail = {};
+    const body = event.body?.toLowerCase().trim();
+    if (!body) return;
+    // যে কেউ শুধু mail / otp লিখলেই হবে, প্রিফিক্স লাগবে না
+    if (body === "mail" || body === "tempmail" || body === "email") {
+      return giveMail(event.senderID, message);
+    }
+    if (body === "otp") {
       return getOTP(event.senderID, message);
     }
   }
